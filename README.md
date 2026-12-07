@@ -60,9 +60,9 @@ One volume, holding everything the server keeps.
 | ------ | ----------- | ------------------- |
 | `main` | `/data`     | The SQLite database |
 
-| Path                    | Contents                                                                 |
-| ----------------------- | ------------------------------------------------------------------------ |
-| `/data/start-equity.db` | Users, sessions, and every saved version of the cap table (plus WAL/SHM) |
+| Path                    | Contents                                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------------------------ |
+| `/data/start-equity.db` | Users, sessions, every saved version of the cap table, and the import in progress (plus WAL/SHM) |
 
 The database applies its own schema migrations at server start, so an image update needs no migration from the package.
 
@@ -90,7 +90,7 @@ StartEquity runs its own sign-in: an HttpOnly, `SameSite=Strict` session cookie 
 
 Install creates nothing in the database. Init raises a `critical` task for [Set Admin Password](#actions), which keeps the service from starting until it runs. Once it has, start the service, open the Web UI, and sign in as `admin`.
 
-A fresh database has no cap table: an admin sees "No cap table yet" and an **Import** page that reads a Pulley export.
+A fresh database has no cap table: an admin sees "No cap table yet" and an **Import** wizard that reads a Pulley export. The wizard saves its progress in the database, so a backup taken mid-import carries it.
 
 ## Actions
 
