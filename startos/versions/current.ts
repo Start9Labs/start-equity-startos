@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.1.2:0',
+  version: '0.1.3:0',
   releaseNotes: {
     en_US:
-      'Export the cap table as an Open Cap Format package from the download button in the header, and import one to start a new install. After an import, the cap table opens at the date the import showed.',
+      'Invite stakeholders, viewers and admins from the new Users page; a holder signs in with their email and sees only their own equity. Run Configure SMTP to have StartEquity email the invitations; without it, copy each invitation link and send it yourself. Requires StartOS 0.4.3.',
     es_ES:
-      'Exporta la tabla de capitalización como paquete Open Cap Format desde el botón de descarga de la cabecera, e importa uno para empezar una instalación nueva. Tras una importación, la tabla se abre en la fecha que mostró la importación.',
+      'Invita a partícipes, lectores y administradores desde la nueva página Usuarios; un partícipe inicia sesión con su correo y solo ve su propia participación. Ejecuta Configurar SMTP para que StartEquity envíe las invitaciones por correo; sin ello, copia cada enlace de invitación y envíalo tú mismo. Requiere StartOS 0.4.3.',
     de_DE:
-      'Exportieren Sie die Cap Table über die Download-Schaltfläche in der Kopfzeile als Open-Cap-Format-Paket, und importieren Sie eines, um eine neue Installation zu beginnen. Nach einem Import öffnet sich die Cap Table zu dem Datum, das der Import anzeigte.',
+      'Laden Sie Anteilseigner, Betrachter und Admins über die neue Seite Benutzer ein; ein Anteilseigner meldet sich mit seiner E-Mail-Adresse an und sieht nur seine eigenen Anteile. Führen Sie SMTP konfigurieren aus, damit StartEquity die Einladungen per E-Mail versendet; andernfalls kopieren Sie jeden Einladungslink und versenden ihn selbst. Erfordert StartOS 0.4.3.',
     pl_PL:
-      'Eksportuj tabelę kapitalizacji jako pakiet Open Cap Format przyciskiem pobierania w nagłówku i importuj taki pakiet, aby zacząć nową instalację. Po imporcie tabela otwiera się na dacie, którą pokazał import.',
+      'Zapraszaj udziałowców, przeglądających i administratorów z nowej strony Użytkownicy; udziałowiec loguje się swoim adresem e-mail i widzi tylko własne udziały. Uruchom Skonfiguruj SMTP, aby StartEquity wysyłał zaproszenia e-mailem; bez tego skopiuj każdy link z zaproszeniem i wyślij go sam. Wymaga StartOS 0.4.3.',
     fr_FR:
-      "Exportez la table de capitalisation en paquet Open Cap Format depuis le bouton de téléchargement de l'en-tête, et importez-en un pour démarrer une nouvelle installation. Après un import, la table s'ouvre à la date affichée par l'import.",
+      "Invitez des porteurs, des lecteurs et des administrateurs depuis la nouvelle page Utilisateurs ; un porteur se connecte avec son e-mail et ne voit que sa propre participation. Lancez Configurer SMTP pour que StartEquity envoie les invitations par e-mail ; sinon, copiez chaque lien d'invitation et envoyez-le vous-même. Nécessite StartOS 0.4.3.",
   },
   migrations: {
     up: async () => {},

@@ -8,6 +8,7 @@
 
 - A web interface for your company's cap table: holdings by stakeholder and by security, viewable as of any date.
 - Your cap table stored on your server, behind StartEquity's own sign-in. Each save is kept as a new version.
+- Accounts for your team and your stakeholders: a stakeholder sees only their own equity.
 - Backups of the whole database through StartOS.
 
 ## Getting set up
@@ -21,8 +22,9 @@
 
 ### Web interface
 
-After you sign in you see the cap table: each holder's shares by class, with their fully diluted and voting percentages. **Stakeholders**, **Securities**, **Stock classes** and **Plans** are beside it in the menu. The **As of** date in the header shows everything as it stood on that day. The download button in the header exports the whole cap table as an OCF package. The import pages appear in the menu until the first import is done; while a Pulley import is in progress, every page says so.
+After you sign in you see the cap table: each holder's shares by class, with their fully diluted and voting percentages. **Stakeholders**, **Securities**, **Stock classes** and **Plans** are beside it in the menu. The **As of** date in the header shows everything as it stood on that day. The download button in the header exports the whole cap table as an OCF package. Invite people from **Users**, or a stakeholder from their own page: an admin manages everything, a viewer reads the whole cap table, and a holder signs in with their email to see only their own securities and vesting. Each invitation gives you a link that works once, for two weeks; StartEquity also emails it when SMTP is configured. The import pages appear in the menu until the first import is done; while a Pulley import is in progress, every page says so.
 
 ### Actions
 
 - **Set Admin Password** — generates a new password for `admin` and shows it once. Running it again replaces the password, and signs out every browser signed in as `admin`.
+- **Configure SMTP** — lets StartEquity email invitations, using your server's SMTP settings or your own. Leave it disabled to send invitation links yourself.

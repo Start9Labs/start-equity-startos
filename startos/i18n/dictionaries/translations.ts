@@ -16,6 +16,8 @@ export default {
     11: 'Usuario',
     12: 'Contraseña',
     13: 'Establece la contraseña de administrador antes de iniciar sesión en StartEquity',
+    14: 'Configurar SMTP',
+    15: 'Elige cómo StartEquity envía las invitaciones por correo. Sin SMTP, los administradores copian cada enlace de invitación y lo envían ellos mismos.',
   },
   de_DE: {
     0: 'StartEquity wird gestartet',
@@ -32,6 +34,8 @@ export default {
     11: 'Benutzername',
     12: 'Passwort',
     13: 'Legen Sie das Admin-Passwort fest, bevor Sie sich bei StartEquity anmelden',
+    14: 'SMTP konfigurieren',
+    15: 'Legen Sie fest, wie StartEquity Einladungen per E-Mail versendet. Ohne SMTP kopieren Admins jeden Einladungslink und versenden ihn selbst.',
   },
   pl_PL: {
     0: 'Uruchamianie StartEquity',
@@ -48,6 +52,8 @@ export default {
     11: 'Nazwa użytkownika',
     12: 'Hasło',
     13: 'Ustaw hasło administratora przed zalogowaniem się do StartEquity',
+    14: 'Skonfiguruj SMTP',
+    15: 'Wybierz, jak StartEquity wysyła zaproszenia e-mailem. Bez SMTP administratorzy kopiują każdy link z zaproszeniem i wysyłają go sami.',
   },
   fr_FR: {
     0: 'Démarrage de StartEquity',
@@ -64,5 +70,7 @@ export default {
     11: "Nom d'utilisateur",
     12: 'Mot de passe',
     13: 'Définissez le mot de passe administrateur avant de vous connecter à StartEquity',
+    14: 'Configurer SMTP',
+    15: "Choisissez comment StartEquity envoie les invitations par e-mail. Sans SMTP, les administrateurs copient chaque lien d'invitation et l'envoient eux-mêmes.",
   },
 } satisfies Record<string, LangDict>

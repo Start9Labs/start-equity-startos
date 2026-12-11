@@ -9,7 +9,7 @@
 > upstream documentation is accurate and fully applicable — see the
 > Documentation section of `instructions.md` for links.
 
-[StartEquity](https://github.com/Start9Labs/start-equity) keeps a company's capitalization table as Open Cap Format data: stakeholders, stock classes, stock plans, issuances, vesting and transfers, browsable as of any date. A cap table enters it by importing a Pulley export or an Open Cap Format package, each save is kept as a new version, and the whole ledger exports as an OCF package. This package runs the upstream image unmodified and adds the one thing the image cannot do for itself — provision the admin account.
+[StartEquity](https://github.com/Start9Labs/start-equity) keeps a company's capitalization table as Open Cap Format data: stakeholders, stock classes, stock plans, issuances, vesting and transfers, browsable as of any date. A cap table enters it by importing a Pulley export or an Open Cap Format package, each save is kept as a new version, and the whole ledger exports as an OCF package. This package runs the upstream image unmodified and adds what the image cannot do for itself: provision the first admin account, and hand it StartOS's SMTP settings for invitation email.
 
 - **Upstream repo:** <https://github.com/Start9Labs/start-equity>
 - **Wrapper repo:** <https://github.com/Start9Labs/start-equity-startos>
@@ -48,7 +48,7 @@ One upstream image, unmodified, running its own entrypoint and command.
 | `start-equity-sub`   | The `chown` oneshot, then the `primary` daemon — attach here  |
 | `set-admin-password` | Temporary, created by the action of the same name for its run |
 
-The image is a Node server (`node build/index.js`, working directory `/app/server`) that serves both the API under `/_api` and the web app, as the image's `node` user. It takes its settings from the image's own environment: `PORT` defaults to 3000 and `DATA_DIR` is `/data`. The package sets no environment variables of its own.
+The image is a Node server (`node build/index.js`, working directory `/app/server`) that serves both the API under `/_api` and the web app, as the image's `node` user. It takes its settings from the image's own environment: `PORT` defaults to 3000 and `DATA_DIR` is `/data`. The package sets the `SMTP_*` variables (host, port, security, username, password, from) from [Configure SMTP](#configure-smtp), and none when SMTP is disabled; the daemon restarts when that choice or the system SMTP settings change.
 
 Before the daemon starts, the `chown` oneshot runs `chown -R node:node /data` as root, so the server can write to the volume StartOS mounts there.
 
@@ -60,15 +60,16 @@ One volume, holding everything the server keeps.
 | ------ | ----------- | ------------------- |
 | `main` | `/data`     | The SQLite database |
 
-| Path                    | Contents                                                                                         |
-| ----------------------- | ------------------------------------------------------------------------------------------------ |
-| `/data/start-equity.db` | Users, sessions, every saved version of the cap table, and the import in progress (plus WAL/SHM) |
+| Path                    | Contents                                                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `/data/start-equity.db` | Users, sessions, invitations, every saved version of the cap table, and the import in progress (plus WAL/SHM) |
+| `/data/store.json`      | The package's own settings: the SMTP selection                                                                |
 
 The database applies its own schema migrations at server start, so an image update needs no migration from the package.
 
 ## File Models
 
-None. StartEquity is configured by its image's environment and keeps everything else in its database.
+`store.json` (`startos/fileModels/store.json.ts`) holds `smtp`, the SDK's SMTP selection (`smtpShape`): disabled, system with an optional custom From, or custom. Init seeds it disabled; an unreadable selection reads as disabled. StartEquity itself keeps everything else in its database.
 
 ## Dependencies
 
@@ -90,11 +91,13 @@ StartEquity runs its own sign-in: an HttpOnly, `SameSite=Strict` session cookie 
 
 Install creates nothing in the database. Init raises a `critical` task for [Set Admin Password](#actions), which keeps the service from starting until it runs. Once it has, start the service, open the Web UI, and sign in as `admin`.
 
+Every other account is invited from the app's **Users** page, or from a stakeholder's page: admins and viewers see the whole cap table, and a holder, tied to one stakeholder, sees only their own securities. The admin always gets the invitation link to pass on; with SMTP configured, StartEquity also emails it.
+
 A fresh database has no cap table: an admin sees "No cap table yet", with an **Import from Pulley** wizard that reads a Pulley export and an **Import OCF** page that reads a zipped OCF package. The wizard saves its progress in the database, so a backup taken mid-import carries it.
 
 ## Actions
 
-One action, and it is both the setup step and the rotation step.
+Two actions: the admin password, which is both the setup step and the rotation step, and SMTP.
 
 ### Set Admin Password
 
@@ -105,6 +108,15 @@ Generates a 32-character random password and applies it to the `admin` account t
 - **Availability:** any status. It writes the database directly, which SQLite allows beside the running server.
 - **Repeat safety:** each run generates a new password and invalidates the previous one.
 - **Outputs:** the username (`admin`) and the new password, shown once. Nothing displays it again.
+
+### Configure SMTP
+
+The SDK's standard SMTP form: Disabled, System (StartOS's SMTP settings, with an optional custom From address), or Custom (a provider preset or any server, with TLS or STARTTLS and a port).
+
+- **What it changes:** `smtp` in `store.json`, replaced whole, so switching away from Custom leaves no password behind. The daemon restarts with the new `SMTP_*` environment.
+- **Availability:** any status.
+- **Repeat safety:** each run replaces the selection; the form opens with the current one.
+- **Outputs:** none. StartEquity reports a failed send in the invitation dialog, with the link to send by hand.
 
 ## Tasks
 
@@ -134,8 +146,8 @@ A restored instance needs nothing done to it: the admin password's hash comes ba
 
 ## Limitations and Differences
 
-1. **Only the `admin` account is provisioned by the package.** Upstream's CLI also creates read-only `viewer` accounts, and StartOS offers no action for them; run it in the daemon's subcontainer with `start-cli package attach`.
-2. **There is no way to set a chosen password.** The action generates one; it takes no input.
+1. **Only the `admin` account is provisioned by the package.** Every other account is invited from the app's Users page.
+2. **There is no way to set a chosen admin password.** The action generates one; it takes no input.
 
 ---
 
@@ -152,13 +164,21 @@ subcontainers:
   - set-admin-password # temporary, action only
 volumes:
   main: /data
-file_models: []
-startos_managed_env_vars: []
+file_models:
+  - store.json # smtp selection
+startos_managed_env_vars:
+  - SMTP_HOST
+  - SMTP_PORT
+  - SMTP_SECURITY
+  - SMTP_USERNAME
+  - SMTP_PASSWORD
+  - SMTP_FROM
 dependencies: []
 interfaces:
   ui: { type: ui, port: 3000 }
 actions:
   - set-admin-password
+  - manage-smtp
 tasks:
   - { action: set-admin-password, severity: critical }
 health_checks:

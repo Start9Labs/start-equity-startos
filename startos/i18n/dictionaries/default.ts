@@ -22,6 +22,10 @@ const dict = {
 
   // init/taskSetAdminPassword.ts
   'Set the admin password before signing in to StartEquity': 13,
+
+  // actions/manageSmtp.ts
+  'Configure SMTP': 14,
+  'Choose how StartEquity emails invitations. Without SMTP, admins copy each invitation link and send it themselves.': 15,
 } as const
 
 /**
