@@ -9,7 +9,7 @@
 > upstream documentation is accurate and fully applicable — see the
 > Documentation section of `instructions.md` for links.
 
-[StartEquity](https://github.com/Start9Labs/start-equity) keeps a company's capitalization table as Open Cap Format data: stakeholders, stock classes, stock plans, issuances, vesting and transfers, browsable as of any date. A cap table enters it by importing a Pulley export, and each save is kept as a new version. This package runs the upstream image unmodified and adds the one thing the image cannot do for itself — provision the admin account.
+[StartEquity](https://github.com/Start9Labs/start-equity) keeps a company's capitalization table as Open Cap Format data: stakeholders, stock classes, stock plans, issuances, vesting and transfers, browsable as of any date. A cap table enters it by importing a Pulley export or an Open Cap Format package, each save is kept as a new version, and the whole ledger exports as an OCF package. This package runs the upstream image unmodified and adds the one thing the image cannot do for itself — provision the admin account.
 
 - **Upstream repo:** <https://github.com/Start9Labs/start-equity>
 - **Wrapper repo:** <https://github.com/Start9Labs/start-equity-startos>
@@ -90,7 +90,7 @@ StartEquity runs its own sign-in: an HttpOnly, `SameSite=Strict` session cookie 
 
 Install creates nothing in the database. Init raises a `critical` task for [Set Admin Password](#actions), which keeps the service from starting until it runs. Once it has, start the service, open the Web UI, and sign in as `admin`.
 
-A fresh database has no cap table: an admin sees "No cap table yet" and an **Import** wizard that reads a Pulley export. The wizard saves its progress in the database, so a backup taken mid-import carries it.
+A fresh database has no cap table: an admin sees "No cap table yet", with an **Import from Pulley** wizard that reads a Pulley export and an **Import OCF** page that reads a zipped OCF package. The wizard saves its progress in the database, so a backup taken mid-import carries it.
 
 ## Actions
 

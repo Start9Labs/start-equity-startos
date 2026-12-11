@@ -15,13 +15,13 @@
 1. Run the **Set Admin Password** task. Copy the password it shows; it is not shown again.
 2. Start the service.
 3. Open the **Web UI** and sign in as `admin` with that password.
-4. Open **Import** and work through its steps: add both Pulley exports, answer what the export does not say, make the corrections it asks for, then import on the Review step. Your progress is saved as you go, so you can stop and come back later.
+4. To bring in an OCF package, such as another install's export, open **Import OCF** and add the zip. From Pulley, open **Import from Pulley** and work through its steps: add both Pulley exports, answer what the export does not say, make the corrections it asks for, then import on the Review step. Your progress is saved as you go, so you can stop and come back later.
 
 ## Using StartEquity
 
 ### Web interface
 
-After you sign in you see the cap table: each holder's shares by class, with their fully diluted and voting percentages. **Stakeholders**, **Securities**, **Stock classes** and **Plans** are beside it in the menu. The **As of** date in the header shows everything as it stood on that day. **Import** appears in the menu until the first import is done; while one is in progress, every page says so.
+After you sign in you see the cap table: each holder's shares by class, with their fully diluted and voting percentages. **Stakeholders**, **Securities**, **Stock classes** and **Plans** are beside it in the menu. The **As of** date in the header shows everything as it stood on that day. The download button in the header exports the whole cap table as an OCF package. The import pages appear in the menu until the first import is done; while a Pulley import is in progress, every page says so.
 
 ### Actions
 
