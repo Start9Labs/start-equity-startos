@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.1.5:0',
+  version: '0.1.6:0',
   releaseNotes: {
     en_US:
-      'Correct an issued security in place from its page, giving a reason and an optional note; the security shows each change with its before and after. Admins see every change people make, from imports to invitations, under Activity. Requires StartOS 0.4.3.',
+      'Attach documents, such as grant agreements, certificates and 83(b) elections, to securities, stakeholders, plans and the company, one at a time or by importing a whole folder. Holders download the documents of their own securities. Download every document at once beside the OCF export. Requires StartOS 0.4.3.',
     es_ES:
-      'Corrige un valor emitido desde su página, indicando un motivo y una nota opcional; el valor muestra cada cambio con su valor anterior y posterior. Los administradores ven todos los cambios, desde importaciones hasta invitaciones, en Actividad. Requiere StartOS 0.4.3.',
+      'Adjunta documentos, como acuerdos de concesión, certificados y elecciones 83(b), a valores, partícipes, planes y a la empresa, uno a uno o importando una carpeta entera. Los partícipes descargan los documentos de sus propios valores. Descarga todos los documentos de una vez junto a la exportación OCF. Requiere StartOS 0.4.3.',
     de_DE:
-      'Korrigieren Sie ein ausgegebenes Wertpapier direkt auf seiner Seite, mit einem Grund und einer optionalen Notiz; das Wertpapier zeigt jede Änderung mit vorherigem und neuem Wert. Admins sehen unter Aktivität jede Änderung, von Importen bis zu Einladungen. Erfordert StartOS 0.4.3.',
+      'Hängen Sie Dokumente wie Zuteilungsverträge, Zertifikate und 83(b)-Erklärungen an Wertpapiere, Anteilseigner, Pläne und das Unternehmen an, einzeln oder durch den Import eines ganzen Ordners. Anteilseigner laden die Dokumente ihrer eigenen Wertpapiere herunter. Laden Sie alle Dokumente auf einmal neben dem OCF-Export herunter. Erfordert StartOS 0.4.3.',
     pl_PL:
-      'Poprawiaj wydany papier wartościowy bezpośrednio na jego stronie, podając powód i opcjonalną notatkę; papier pokazuje każdą zmianę z wartością przed i po. Administratorzy widzą wszystkie zmiany, od importów po zaproszenia, w zakładce Aktywność. Wymaga StartOS 0.4.3.',
+      'Dołączaj dokumenty, takie jak umowy przydziału, certyfikaty i wybory 83(b), do papierów wartościowych, udziałowców, planów i spółki, pojedynczo lub importując cały folder. Udziałowcy pobierają dokumenty własnych papierów. Pobierz wszystkie dokumenty naraz obok eksportu OCF. Wymaga StartOS 0.4.3.',
     fr_FR:
-      'Corrigez un titre émis directement depuis sa page, en indiquant un motif et une note facultative ; le titre affiche chaque modification avec sa valeur avant et après. Les administrateurs voient toutes les modifications, des imports aux invitations, dans Activité. Nécessite StartOS 0.4.3.',
+      "Joignez des documents, comme les contrats d'attribution, les certificats et les élections 83(b), aux titres, aux porteurs, aux plans et à l'entreprise, un par un ou en important un dossier entier. Les porteurs téléchargent les documents de leurs propres titres. Téléchargez tous les documents d'un coup à côté de l'export OCF. Nécessite StartOS 0.4.3.",
   },
   migrations: {
     up: async () => {},

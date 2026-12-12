@@ -63,6 +63,7 @@ One volume, holding everything the server keeps.
 | Path                    | Contents                                                                                                      |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `/data/start-equity.db` | Users, sessions, invitations, every saved version of the cap table, and the import in progress (plus WAL/SHM) |
+| `/data/documents/`      | Attached documents' files, each stored once under its MD5                                                     |
 | `/data/store.json`      | The package's own settings: the SMTP selection                                                                |
 
 The database applies its own schema migrations at server start, so an image update needs no migration from the package.
@@ -140,7 +141,7 @@ The health endpoint answers once the server has opened its database and is liste
 
 ## Backups and Restore
 
-The `main` volume is copied wholesale — `sdk.Backups.ofVolumes('main')`. StartOS stops the service while it backs up, so the SQLite database is copied at rest, with every saved version of the cap table, and every user.
+The `main` volume is copied wholesale — `sdk.Backups.ofVolumes('main')`. StartOS stops the service while it backs up, so the SQLite database is copied at rest, with every saved version of the cap table, every user, and every attached document.
 
 A restored instance needs nothing done to it: the admin password's hash comes back with the database, so the password from before the backup still works.
 
