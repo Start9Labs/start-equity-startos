@@ -91,7 +91,7 @@ StartEquity runs its own sign-in: an HttpOnly, `SameSite=Strict` session cookie 
 
 Install creates nothing in the database. Init raises a `critical` task for [Set Admin Password](#actions), which keeps the service from starting until it runs. Once it has, start the service, open the Web UI, and sign in as `admin`.
 
-Every other account is invited from the app's **Users** page, or from a stakeholder's page: admins and viewers see the whole cap table, and a holder, tied to one stakeholder, sees only their own securities. The admin always gets the invitation link to pass on; with SMTP configured, StartEquity also emails it.
+Every other account is invited from the app's **Users** page, or from a stakeholder's page: admins and viewers see the whole cap table, and a holder, tied to one stakeholder, sees only their own securities and accepts them. The admin always gets the invitation link to pass on; with SMTP configured, StartEquity also emails it.
 
 A fresh database has no cap table: an admin sees "No cap table yet", with an **Import from Pulley** wizard that reads a Pulley export and an **Import OCF** page that reads a zipped OCF package. The wizard saves its progress in the database, so a backup taken mid-import carries it.
 
