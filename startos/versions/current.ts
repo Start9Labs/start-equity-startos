@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.1.6:0',
+  version: '0.1.7:0',
   releaseNotes: {
     en_US:
-      'Attach documents, such as grant agreements, certificates and 83(b) elections, to securities, stakeholders, plans and the company, one at a time or by importing a whole folder. Holders download the documents of their own securities. Download every document at once beside the OCF export. Requires StartOS 0.4.3.',
+      'Record every kind of transaction from the app: transfers, cancellations, repurchases, conversions and vesting events on a security, and reverse a cancellation or repurchase. Record stock splits and changes to authorized shares, conversion ratios and plan reserves. Add and edit the company, stakeholders, stock classes, plans, vesting terms and valuations. Requires StartOS 0.4.3.',
     es_ES:
-      'Adjunta documentos, como acuerdos de concesión, certificados y elecciones 83(b), a valores, partícipes, planes y a la empresa, uno a uno o importando una carpeta entera. Los partícipes descargan los documentos de sus propios valores. Descarga todos los documentos de una vez junto a la exportación OCF. Requiere StartOS 0.4.3.',
+      'Registra cualquier tipo de transacción desde la aplicación: transferencias, cancelaciones, recompras, conversiones y eventos de consolidación de un valor, y revierte una cancelación o recompra. Registra desdoblamientos de acciones y cambios en las acciones autorizadas, las ratios de conversión y las reservas de los planes. Añade y edita la empresa, los partícipes, las clases de acciones, los planes, los calendarios de consolidación y las valoraciones. Requiere StartOS 0.4.3.',
     de_DE:
-      'Hängen Sie Dokumente wie Zuteilungsverträge, Zertifikate und 83(b)-Erklärungen an Wertpapiere, Anteilseigner, Pläne und das Unternehmen an, einzeln oder durch den Import eines ganzen Ordners. Anteilseigner laden die Dokumente ihrer eigenen Wertpapiere herunter. Laden Sie alle Dokumente auf einmal neben dem OCF-Export herunter. Erfordert StartOS 0.4.3.',
+      'Erfassen Sie jede Art von Transaktion in der App: Übertragungen, Stornierungen, Rückkäufe, Umwandlungen und Vesting-Ereignisse eines Wertpapiers, und machen Sie eine Stornierung oder einen Rückkauf rückgängig. Erfassen Sie Aktiensplits und Änderungen an genehmigten Aktien, Umwandlungsverhältnissen und Planreserven. Legen Sie das Unternehmen, Anteilseigner, Aktiengattungen, Pläne, Vesting-Bedingungen und Bewertungen an und bearbeiten Sie sie. Erfordert StartOS 0.4.3.',
     pl_PL:
-      'Dołączaj dokumenty, takie jak umowy przydziału, certyfikaty i wybory 83(b), do papierów wartościowych, udziałowców, planów i spółki, pojedynczo lub importując cały folder. Udziałowcy pobierają dokumenty własnych papierów. Pobierz wszystkie dokumenty naraz obok eksportu OCF. Wymaga StartOS 0.4.3.',
+      'Rejestruj w aplikacji każdy rodzaj transakcji: przeniesienia, anulowania, odkupy, konwersje i zdarzenia nabywania uprawnień dla papieru wartościowego, a także cofaj anulowanie lub odkup. Rejestruj podziały akcji oraz zmiany liczby akcji autoryzowanych, współczynników konwersji i rezerw planów. Dodawaj i edytuj spółkę, udziałowców, klasy akcji, plany, warunki nabywania uprawnień i wyceny. Wymaga StartOS 0.4.3.',
     fr_FR:
-      "Joignez des documents, comme les contrats d'attribution, les certificats et les élections 83(b), aux titres, aux porteurs, aux plans et à l'entreprise, un par un ou en important un dossier entier. Les porteurs téléchargent les documents de leurs propres titres. Téléchargez tous les documents d'un coup à côté de l'export OCF. Nécessite StartOS 0.4.3.",
+      "Enregistrez tout type de transaction depuis l'application : cessions, annulations, rachats, conversions et événements d'acquisition d'un titre, et annulez une annulation ou un rachat. Enregistrez les divisions d'actions et les changements d'actions autorisées, de ratios de conversion et de réserves de plans. Ajoutez et modifiez l'entreprise, les porteurs, les catégories d'actions, les plans, les calendriers d'acquisition et les évaluations. Nécessite StartOS 0.4.3.",
   },
   migrations: {
     up: async () => {},
