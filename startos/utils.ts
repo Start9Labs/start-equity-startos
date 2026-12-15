@@ -16,3 +16,17 @@ export const mounts = sdk.Mounts.of().mountVolume({
   mountpoint: '/data',
   readonly: false,
 })
+
+export function parseHttpsUrl(value: string | null) {
+  if (!value) return null
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' ? url : null
+  } catch {
+    return null
+  }
+}
+
+// An empty environment value restores StartEquity’s default grants.
+export const oidcGroupEnv = (groups: readonly string[]) =>
+  groups.join(',') || ','
