@@ -13,7 +13,7 @@ export const manifest = setupManifest({
   volumes: ['main'],
   images: {
     'start-equity': {
-      source: { dockerTag: 'ghcr.io/start9labs/start-equity:0.1.16' },
+      source: { dockerTag: 'ghcr.io/start9labs/start-equity:0.1.17' },
       arch: ['x86_64', 'aarch64'],
     },
   },
