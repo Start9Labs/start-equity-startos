@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.1.13:0',
+  version: '0.1.14:0',
   releaseNotes: {
     en_US:
-      'StartEquity 0.1.13: options can be exercised before they vest when the grant allows it, terminating a stakeholder stops their vesting, the company’s total authorized shares can be changed, and Open Cap Format 1.2.1. Requires StartOS 0.4.3.',
+      'StartEquity 0.1.14: a plan sets exercise windows for each kind of termination and an option term, which new option grants start from; repurchase rights can be set on a plan or a certificate, differ by kind of termination, and are shown for each termination, priced and dated. Requires StartOS 0.4.3.',
     es_ES:
-      'StartEquity 0.1.13: las opciones pueden ejercerse antes de consolidarse cuando la concesión lo permite, dar de baja a un accionista detiene su consolidación, se puede cambiar el total de acciones autorizadas de la empresa, y Open Cap Format 1.2.1. Requiere StartOS 0.4.3.',
+      'StartEquity 0.1.14: un plan define plazos de ejercicio para cada tipo de baja y una duración de la opción, de los que parten las nuevas concesiones de opciones; los derechos de recompra pueden definirse en un plan o un certificado, variar según el tipo de baja y se muestran para cada baja, con precio y fecha. Requiere StartOS 0.4.3.',
     de_DE:
-      'StartEquity 0.1.13: Optionen können vor dem Vesting ausgeübt werden, wenn die Zuteilung es erlaubt, das Ausscheiden eines Stakeholders beendet sein Vesting, die insgesamt genehmigten Aktien des Unternehmens lassen sich ändern, und Open Cap Format 1.2.1. Erfordert StartOS 0.4.3.',
+      'StartEquity 0.1.14: Ein Plan legt Ausübungsfristen für jede Art des Ausscheidens und eine Optionslaufzeit fest, von denen neue Optionszuteilungen ausgehen; Rückkaufrechte lassen sich für einen Plan oder ein Zertifikat festlegen, nach Art des Ausscheidens unterscheiden und werden für jedes Ausscheiden mit Preis und Frist angezeigt. Erfordert StartOS 0.4.3.',
     pl_PL:
-      'StartEquity 0.1.13: opcje można wykonać przed nabyciem praw, gdy pozwala na to przydział, rozwiązanie współpracy z udziałowcem zatrzymuje nabywanie jego praw, można zmienić łączną liczbę autoryzowanych akcji spółki, oraz Open Cap Format 1.2.1. Wymaga StartOS 0.4.3.',
+      'StartEquity 0.1.14: plan określa terminy wykonania opcji dla każdego rodzaju zakończenia współpracy oraz okres ważności opcji, od których zaczynają się nowe przydziały opcji; prawa odkupu można ustawić dla planu lub certyfikatu, mogą zależeć od rodzaju zakończenia współpracy i są pokazywane dla każdego zakończenia wraz z ceną i terminem. Wymaga StartOS 0.4.3.',
     fr_FR:
-      'StartEquity 0.1.13 : les options peuvent être exercées avant leur acquisition lorsque l’attribution le permet, la fin de la relation avec un actionnaire arrête son acquisition, le total des actions autorisées de la société peut être modifié, et Open Cap Format 1.2.1. Nécessite StartOS 0.4.3.',
+      'StartEquity 0.1.14 : un plan fixe des délais d’exercice pour chaque type de départ et une durée d’option, dont partent les nouvelles attributions d’options ; les droits de rachat peuvent être fixés sur un plan ou un certificat, varier selon le type de départ et sont affichés pour chaque départ, avec leur prix et leur échéance. Nécessite StartOS 0.4.3.',
   },
   migrations: {
     up: async () => {},
