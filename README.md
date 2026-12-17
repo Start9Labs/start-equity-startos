@@ -9,7 +9,7 @@
 > upstream documentation is accurate and fully applicable — see the
 > Documentation section of `instructions.md` for links.
 
-[StartEquity](https://github.com/Start9Labs/start-equity) keeps a company's capitalization table as Open Cap Format data: stakeholders, stock classes, stock plans, issuances, vesting and transfers, browsable as of any date. A cap table enters it by importing a Pulley export or an Open Cap Format package, each save is kept as a new version, and the whole ledger exports as an OCF package. This package runs the upstream image unmodified and adds what the image cannot do for itself: provision the first admin account, pass it StartOS's mail settings, an origin for password resets and acceptance requests, and an OpenID Connect provider for single sign-on.
+[StartEquity](https://github.com/Start9Labs/start-equity) keeps a company's capitalization table as Open Cap Format data: stakeholders, stock classes, stock plans, issuances, vesting and transfers, browsable as of any date. A cap table enters it by importing an Open Cap Format package, each save is kept as a new version, and the whole ledger exports as an OCF package. This package runs the upstream image unmodified and adds what the image cannot do for itself: provision the first admin account, pass it StartOS's mail settings, an origin for password resets and acceptance requests, and an OpenID Connect provider for single sign-on.
 
 - **Upstream repo:** <https://github.com/Start9Labs/start-equity>
 - **Wrapper repo:** <https://github.com/Start9Labs/start-equity-startos>
@@ -62,7 +62,7 @@ One volume, holding everything the server keeps.
 
 | Path                    | Contents                                                                                                      |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `/data/start-equity.db` | Users, sessions, invitations, every saved version of the cap table, and the import in progress (plus WAL/SHM) |
+| `/data/start-equity.db` | Users, sessions, invitations, every saved version of the cap table, and the change log (plus WAL/SHM) |
 | `/data/documents/`      | Attached documents' files, each stored once under its MD5                                                     |
 | `/data/store.json`      | The package's own settings: SMTP, the primary URL and single sign-on                                          |
 
@@ -94,7 +94,7 @@ Install creates nothing in the database. Init raises a `critical` task for [Set 
 
 Password accounts are invited from the app's **Users** page or a stakeholder's page. Single sign-on can also create admin and viewer accounts. Admins and viewers see the whole cap table, and a holder, tied to one stakeholder, sees only their own securities and accepts them. The admin always gets the invitation link to pass on; with SMTP configured, StartEquity also emails it.
 
-A fresh database has no cap table: an admin sees "No cap table yet", with an **Import from Pulley** wizard that reads a Pulley export and an **Import OCF** page that reads a zipped OCF package. The wizard saves its progress in the database, so a backup taken mid-import carries it.
+A fresh database has no cap table: an admin sees "No cap table yet", with an **Import OCF** page that reads a zipped OCF package.
 
 ## Actions
 
