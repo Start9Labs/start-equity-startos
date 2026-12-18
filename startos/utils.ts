@@ -26,7 +26,3 @@ export function parseHttpsUrl(value: string | null) {
     return null
   }
 }
-
-// An empty environment value restores StartEquity’s default grants.
-export const oidcGroupEnv = (groups: readonly string[]) =>
-  groups.join(',') || ','

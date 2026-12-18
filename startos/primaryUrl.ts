@@ -11,7 +11,7 @@ export const primaryUrl = sdk.setupPrimaryUrl({
   metadata: {
     name: i18n('Set Primary URL'),
     description: i18n(
-      'Choose the address StartEquity uses for password reset emails, requests to accept a security, and single sign-on.',
+      'Choose the address StartEquity uses for password reset emails and requests to accept a security.',
     ),
     warning: null,
     allowedStatuses: 'any',

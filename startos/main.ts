@@ -3,7 +3,7 @@ import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { readPublicOrigin } from './primaryUrl'
 import { sdk } from './sdk'
-import { chownCommand, mounts, oidcGroupEnv, uiPort } from './utils'
+import { chownCommand, mounts, uiPort } from './utils'
 
 export const main = sdk.setupMain(async ({ effects }) => {
   console.info(i18n('Starting StartEquity'))
@@ -27,7 +27,6 @@ export const main = sdk.setupMain(async ({ effects }) => {
   }
 
   const origin = await readPublicOrigin(effects).const()
-  const sso = await storeJson.read((s) => s.sso).const(effects)
 
   const subcontainer = sdk.SubContainer.of(
     effects,
@@ -35,12 +34,6 @@ export const main = sdk.setupMain(async ({ effects }) => {
     mounts,
     'start-equity-sub',
   )
-  const startOsCaPath = '/app/startos-root-ca.crt'
-  if (sso) {
-    await subcontainer.writeFile(startOsCaPath, await sdk.getRootCa(effects), {
-      mode: 0o644,
-    })
-  }
 
   return sdk.Daemons.of(effects)
     .addOneshot('chown', {
@@ -61,16 +54,6 @@ export const main = sdk.setupMain(async ({ effects }) => {
             SMTP_USERNAME: mail.username,
             SMTP_PASSWORD: mail.password ?? '',
             SMTP_FROM: mail.from,
-          }),
-          ...(sso && {
-            OIDC_ISSUER: sso.issuer,
-            OIDC_CLIENT_ID: sso.clientId,
-            OIDC_CLIENT_SECRET: sso.clientSecret,
-            OIDC_TOKEN_ENDPOINT_AUTH_METHOD: sso.tokenEndpointAuthMethod,
-            OIDC_NAME: sso.name,
-            OIDC_ADMIN_GROUPS: oidcGroupEnv(sso.adminGroups),
-            OIDC_VIEWER_GROUPS: oidcGroupEnv(sso.viewerGroups),
-            NODE_EXTRA_CA_CERTS: startOsCaPath,
           }),
         },
       },

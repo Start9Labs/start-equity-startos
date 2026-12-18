@@ -9,7 +9,7 @@
 > upstream documentation is accurate and fully applicable — see the
 > Documentation section of `instructions.md` for links.
 
-[StartEquity](https://github.com/Start9Labs/start-equity) keeps a company's capitalization table as Open Cap Format data: stakeholders, stock classes, stock plans, issuances, vesting and transfers, browsable as of any date. A cap table enters it by importing an Open Cap Format package, each save is kept as a new version, and the whole ledger exports as an OCF package. This package runs the upstream image unmodified and adds what the image cannot do for itself: provision the first admin account, pass it StartOS's mail settings, an origin for password resets and acceptance requests, and an OpenID Connect provider for single sign-on.
+[StartEquity](https://github.com/Start9Labs/start-equity) keeps a company's capitalization table as Open Cap Format data: stakeholders, stock classes, stock plans, issuances, vesting and transfers, browsable as of any date. A cap table enters it by importing an Open Cap Format package, each save is kept as a new version, and the whole ledger exports as an OCF package. This package runs the upstream image unmodified and adds what the image cannot do for itself: provision the first admin account, and pass it StartOS's mail settings and an origin for password resets and acceptance requests.
 
 - **Upstream repo:** <https://github.com/Start9Labs/start-equity>
 - **Wrapper repo:** <https://github.com/Start9Labs/start-equity-startos>
@@ -48,7 +48,7 @@ One upstream image, unmodified, running its own entrypoint and command.
 | `start-equity-sub`   | The `chown` oneshot, then the `primary` daemon — attach here  |
 | `set-admin-password` | Temporary, created by the action of the same name for its run |
 
-The image is a Node server (`node build/index.js`, working directory `/app/server`) that serves both the API under `/_api` and the web app, as the image's `node` user. It takes its settings from the image's own environment: `PORT` defaults to 3000 and `DATA_DIR` is `/data`. The package sets the `SMTP_*` variables (host, port, security, username, password, from) from [Configure SMTP](#configure-smtp), and none when SMTP is disabled; `PUBLIC_ORIGIN` from [Set Primary URL](#set-primary-url); and the `OIDC_*` variables from [Configure Single Sign-On](#configure-single-sign-on), and none when it is disabled. The daemon restarts when those environment values change. With single sign-on enabled, `NODE_EXTRA_CA_CERTS` points to the StartOS root CA written to `/app/startos-root-ca.crt` in the subcontainer; Node also keeps its public roots.
+The image is a Node server (`node build/index.js`, working directory `/app/server`) that serves both the API under `/_api` and the web app, as the image's `node` user. It takes its settings from the image's own environment: `PORT` defaults to 3000 and `DATA_DIR` is `/data`. The package sets the `SMTP_*` variables (host, port, security, username, password, from) from [Configure SMTP](#configure-smtp), and none when SMTP is disabled; and `PUBLIC_ORIGIN` from [Set Primary URL](#set-primary-url). The daemon restarts when those environment values change.
 
 Before the daemon starts, the `chown` oneshot runs `chown -R node:node /data` as root, so the server can write to the volume StartOS mounts there.
 
@@ -60,17 +60,17 @@ One volume, holding everything the server keeps.
 | ------ | ----------- | ------------------- |
 | `main` | `/data`     | The SQLite database |
 
-| Path                    | Contents                                                                                                      |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Path                    | Contents                                                                                              |
+| ----------------------- | ----------------------------------------------------------------------------------------------------- |
 | `/data/start-equity.db` | Users, sessions, invitations, every saved version of the cap table, and the change log (plus WAL/SHM) |
-| `/data/documents/`      | Attached documents' files, each stored once under its MD5                                                     |
-| `/data/store.json`      | The package's own settings: SMTP, the primary URL and single sign-on                                          |
+| `/data/documents/`      | Attached documents' files, each stored once under its MD5                                             |
+| `/data/store.json`      | The package's own settings: SMTP and the primary URL                                                  |
 
 The database applies its own schema migrations at server start, so an image update needs no migration from the package.
 
 ## File Models
 
-`store.json` (`startos/fileModels/store.json.ts`) holds `smtp`, the SDK's SMTP selection (`smtpShape`): disabled, system with an optional custom From, or custom; `primaryUrl`, the chosen address or null; and `sso`, the OpenID Connect provider or null. Init seeds SMTP disabled; an unreadable value reads as disabled or null. StartEquity itself keeps everything else in its database.
+`store.json` (`startos/fileModels/store.json.ts`) holds `smtp`, the SDK's SMTP selection (`smtpShape`): disabled, system with an optional custom From, or custom; and `primaryUrl`, the chosen address or null. Init seeds SMTP disabled; an unreadable value reads as disabled or null. StartEquity itself keeps everything else in its database.
 
 ## Dependencies
 
@@ -86,19 +86,19 @@ One interface, serving the web app and the API it calls.
 
 The port is bound on the `ui` MultiHost over HTTP with a preferred external port of 80, and is not masked.
 
-StartEquity runs its own sign-in: an HttpOnly, `SameSite=Strict` session cookie named `start_equity_session`, marked `Secure` when the request arrived over HTTPS, and an `Origin` check on browser writes. Password attempts are throttled per client address. Password sessions last seven days; single-sign-on sessions last one day.
+StartEquity runs its own sign-in: an HttpOnly, `SameSite=Strict` session cookie named `start_equity_session`, marked `Secure` when the request arrived over HTTPS, and an `Origin` check on browser writes. Password attempts are throttled per client address. Sessions last seven days.
 
 ## Installation and First-Run Flow
 
 Install creates nothing in the database. Init raises a `critical` task for [Set Admin Password](#actions), which keeps the service from starting until it runs. Once it has, start the service, open the Web UI, and sign in as `admin`.
 
-Password accounts are invited from the app's **Users** page or a stakeholder's page. Single sign-on can also create admin and viewer accounts. Admins and viewers see the whole cap table, and a holder, tied to one stakeholder, sees only their own securities and accepts them. The admin always gets the invitation link to pass on; with SMTP configured, StartEquity also emails it.
+Accounts are invited from the app's **Users** page or a stakeholder's page. Admins and viewers see the whole cap table, and a holder, tied to one stakeholder, sees only their own securities and accepts them. The admin always gets the invitation link to pass on; with SMTP configured, StartEquity also emails it.
 
 A fresh database has no cap table: an admin sees "No cap table yet", with an **Import OCF** page that reads a zipped OCF package.
 
 ## Actions
 
-Four actions: the admin password, which is both the setup step and the rotation step, SMTP, the primary URL and single sign-on.
+Three actions: the admin password, which is both the setup step and the rotation step, SMTP and the primary URL.
 
 ### Set Admin Password
 
@@ -121,20 +121,11 @@ The SDK's standard SMTP form: Disabled, System (StartOS's SMTP settings, with an
 
 ### Set Primary URL
 
-Choose the Web UI origin that email recipients and single-sign-on users can reach. StartEquity uses `PUBLIC_ORIGIN` for password resets and acceptance requests. It still builds invitation and sign-in email change links from the address the browser used.
+Choose the Web UI origin that email recipients can reach. StartEquity uses `PUBLIC_ORIGIN` for password resets and acceptance requests. It still builds invitation and sign-in email change links from the address the browser used.
 
-- **What it changes:** `primaryUrl` in `store.json`. The SDK follows the chosen hostname to its current port. With no matching address, it prefers an available HTTPS domain or `.local` address, retaining the last choice if none are offered. The effective origin also supplies the provider registration URLs and is nominated for **Open UI**. A changed origin restarts the daemon.
+- **What it changes:** `primaryUrl` in `store.json`. The SDK follows the chosen hostname to its current port. With no matching address, it prefers an available HTTPS domain or `.local` address, retaining the last choice if none are offered. The effective origin is also nominated for **Open UI**. A changed origin restarts the daemon.
 - **Availability:** any status.
 - **Outputs:** none.
-
-### Configure Single Sign-On
-
-Run this after registering StartEquity with the provider. The provider must accept the default `openid email profile groups` scopes and supply a `groups` claim for staff roles. StartEquity matches groups exactly at sign-in; a role with an empty list has no provider group grants. The provider must be able to reach the back-channel logout address to end sessions.
-
-- **What it changes:** `sso` in `store.json`; changed settings restart the daemon. Disabling single sign-on or changing issuer or client ID ends single-sign-on sessions. Disabling does not unlink accounts or restore their passwords.
-- **Availability:** any status.
-- **Repeat safety:** each run replaces the settings; the form opens with the current ones.
-- **Outputs:** when enabled, the redirect URI (`/_api/auth/sso/callback`) and back-channel logout URI (`/_api/auth/sso/backchannel`) on the primary URL, to register with the provider.
 
 ## Tasks
 
@@ -160,11 +151,11 @@ The health endpoint answers once the server has opened its database and is liste
 
 The `main` volume is copied wholesale — `sdk.Backups.ofVolumes('main')`. StartOS stops the service while it backs up, so the SQLite database is copied at rest, with every saved version of the cap table, every user, and every attached document.
 
-The admin password's hash comes back with the database, so the password from before the backup still works. If the restored service has a different primary origin, update the provider's registered URLs.
+The admin password's hash comes back with the database, so the password from before the backup still works.
 
 ## Limitations and Differences
 
-1. **Only the `admin` account is provisioned by the package.** Invite other password accounts from StartEquity.
+1. **Only the `admin` account is provisioned by the package.** Invite other accounts from StartEquity.
 2. **There is no way to set a chosen admin password in the action.** It generates one; it takes no input.
 
 ---
@@ -183,7 +174,7 @@ subcontainers:
 volumes:
   main: /data
 file_models:
-  - store.json # smtp selection, primaryUrl, sso
+  - store.json # smtp selection, primaryUrl
 startos_managed_env_vars:
   - SMTP_HOST
   - SMTP_PORT
@@ -192,14 +183,6 @@ startos_managed_env_vars:
   - SMTP_PASSWORD
   - SMTP_FROM
   - PUBLIC_ORIGIN
-  - OIDC_ISSUER
-  - OIDC_CLIENT_ID
-  - OIDC_CLIENT_SECRET
-  - OIDC_TOKEN_ENDPOINT_AUTH_METHOD
-  - OIDC_NAME
-  - OIDC_ADMIN_GROUPS
-  - OIDC_VIEWER_GROUPS
-  - NODE_EXTRA_CA_CERTS
 dependencies: []
 interfaces:
   ui: { type: ui, port: 3000 }
@@ -207,7 +190,6 @@ actions:
   - set-admin-password
   - manage-smtp
   - set-primary-url
-  - manage-sso
 tasks:
   - { action: set-admin-password, severity: critical }
 health_checks:
