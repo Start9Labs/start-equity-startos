@@ -76,7 +76,7 @@ The database applies its own schema migrations at server start, so an image upda
 
 | Package     | Required                                                                       | Version     | Health check | Used for                                                                                              |
 | ----------- | ------------------------------------------------------------------------------ | ----------- | ------------ | ----------------------------------------------------------------------------------------------------- |
-| `pocket-id` | only while **Configure Single Sign-On** is set to **Pocket ID on this server** | `>=3.2.0:3` | `primary`    | The team's sign-in. StartEquity raises Pocket ID's **Register an App** task and reads its primary URL |
+| `pocket-id` | only while **Configure Single Sign-On** is set to **Pocket ID on this server** | `>=3.2.0:4` | `primary`    | The team's sign-in. StartEquity raises Pocket ID's **Register an App** task and reads its primary URL |
 
 ## Network Access and Interfaces
 
@@ -94,7 +94,7 @@ StartEquity runs its own sign-in: an HttpOnly, `SameSite=Strict` session cookie 
 
 Install creates nothing in the database. Init raises a `critical` task for [Set Admin Password](#actions), which keeps the service from starting until it runs. Once it has, start the service, open the Web UI, and sign in as `admin`.
 
-Password accounts are invited from the app's **Users** page or a stakeholder's page. Single sign-on can also create admin and viewer accounts. Admins and viewers see the whole cap table, and a holder, tied to one stakeholder, sees only their own securities and accepts them. The admin always gets the invitation link to pass on; with SMTP configured, StartEquity also emails it.
+Everyone else is invited from the app's **Users** page or a stakeholder's page. With SMTP configured and an origin available, they sign in with emailed links and need no password, and can set one. Single sign-on can also create admin and viewer accounts. Admins and viewers see the whole cap table, and a holder, tied to one stakeholder, sees only their own securities and accepts them. The admin always gets the invitation link to pass on; with SMTP configured, StartEquity also emails it.
 
 A fresh database has no cap table: an admin sees "No cap table yet", with an **Import OCF** page that reads a zipped OCF package.
 
@@ -116,14 +116,14 @@ Generates a 32-character random password and applies it to the `admin` account t
 
 The SDK's standard SMTP form: Disabled, System (StartOS's SMTP settings, with an optional custom From address), or Custom (a provider preset or any server, with TLS or STARTTLS and a port).
 
-- **What it changes:** `smtp` in `store.json`, replaced whole, so switching away from Custom leaves no password behind. The daemon restarts with the new `SMTP_*` environment.
+- **What it changes:** `smtp` in `store.json`, replaced whole, so switching away from Custom leaves no password behind. The daemon restarts with the new `SMTP_*` environment. Disabling it leaves accounts without a password unable to sign in.
 - **Availability:** any status.
 - **Repeat safety:** each run replaces the selection; the form opens with the current one.
 - **Outputs:** none. StartEquity reports a failed send in the invitation dialog, with the link to send by hand.
 
 ### Set Primary URL
 
-Choose the Web UI origin that email recipients and single-sign-on users can reach. StartEquity uses `PUBLIC_ORIGIN` for password resets and acceptance requests. It still builds invitation and sign-in email change links from the address the browser used.
+Choose the Web UI origin that email recipients and single-sign-on users can reach. StartEquity uses `PUBLIC_ORIGIN` for emailed sign-in links, password resets and acceptance requests. It still builds invitation and sign-in email change links from the address the browser used.
 
 - **What it changes:** `primaryUrl` in `store.json`. The SDK follows the chosen hostname to its current port. With no matching address, it prefers an available HTTPS domain or `.local` address, retaining the last choice if none are offered. The effective origin also supplies the provider registration URLs and is nominated for **Open UI**. A changed origin restarts the daemon.
 - **Availability:** any status.
@@ -133,7 +133,7 @@ Choose the Web UI origin that email recipients and single-sign-on users can reac
 
 Disabled, **Pocket ID on this server**, or **Another provider**. Both need the primary URL's origin.
 
-**Pocket ID on this server** generates the client secret and enables the `pocket-id` dependency. Init (`startos/init/pocketId.ts`) takes the issuer from Pocket ID's primary URL and raises its **Register an App** task (`important`) with client ID `startos-start-equity`, PKCE, the redirect URI at the primary URL, the back-channel logout URI at StartEquity's bridge address, and the groups below. Running the task creates or updates the client. Only members of these groups may sign in through Pocket ID:
+**Pocket ID on this server** generates the client secret and enables the `pocket-id` dependency. Init (`startos/init/pocketId.ts`) takes the issuer from Pocket ID's primary URL and raises its **Register an App** task (`important`) with client ID `startos-start-equity`, PKCE, the redirect URI at the primary URL, the back-channel logout URI at StartEquity's bridge address, StartEquity's icon as the client's logo, and the groups below. Running the task creates or updates the client. Only members of these groups may sign in through Pocket ID:
 
 | Pocket ID group        | Shown as              | Role   |
 | ---------------------- | --------------------- | ------ |

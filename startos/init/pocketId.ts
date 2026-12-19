@@ -1,4 +1,7 @@
 import { createHash } from 'node:crypto'
+// ncc bundles the icon only when these come from 'fs' and 'path'.
+import { readFileSync } from 'fs'
+import { join } from 'path'
 import {
   registerApp,
   registerAppTask,
@@ -13,6 +16,7 @@ import { oidcPaths, pocketIdGroups, uiPort } from '../utils'
 
 export const pocketIdPackage = 'pocket-id'
 const replayId = `${pocketIdPackage}:${registerApp.id}`
+const logo = readFileSync(join(__dirname, '../../icon.svg'), 'utf8')
 
 export const syncPocketId = sdk.setupOnInit(async (effects) => {
   const store = await storeJson
@@ -71,6 +75,7 @@ export const syncPocketId = sdk.setupOnInit(async (effects) => {
     scimToken: null,
     groups: Object.values(pocketIdGroups.own),
     sharedGroups: [pocketIdGroups.sharedAdmins],
+    logo,
   } satisfies Parameters<typeof registerAppTask>[1]
   const requested = createHash('sha256')
     .update(JSON.stringify(request))

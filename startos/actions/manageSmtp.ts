@@ -9,7 +9,7 @@ export const manageSmtp = sdk.Action.withInput(
   async () => ({
     name: i18n('Configure SMTP'),
     description: i18n(
-      'Choose how StartEquity emails invitations. Without SMTP, admins copy each invitation link and send it themselves.',
+      'Choose how StartEquity sends sign-in links and other emails. Without SMTP, admins send invitation links themselves.',
     ),
     warning: null,
     allowedStatuses: 'any',

@@ -25,15 +25,15 @@ const dict = {
 
   // actions/manageSmtp.ts
   'Configure SMTP': 14,
-  'Choose how StartEquity emails invitations. Without SMTP, admins copy each invitation link and send it themselves.': 15,
+  'Choose how StartEquity sends sign-in links and other emails. Without SMTP, admins send invitation links themselves.': 15,
 
   // primaryUrl.ts, actions/manageSso.ts
   'Set Primary URL': 16,
-  'Choose the address StartEquity uses for password reset emails, requests to accept a security, and single sign-on.': 17,
+  'Choose the address StartEquity uses for emailed sign-in links, password resets, requests to accept a security, and single sign-on.': 17,
   'Primary URL': 18,
   'Pick the address the people you email use to reach StartEquity. Only HTTPS addresses are offered.': 19,
   'Single Sign-On': 20,
-  'Let your team sign in through a provider, beside their passwords. Pocket ID on this server: StartEquity registers itself; you run one task on Pocket ID’s page and copy nothing. Another provider: enter the OpenID Connect client you registered for StartEquity there.': 21,
+  'Let your team sign in through a provider. Pocket ID on this server: StartEquity registers itself; you run one task on Pocket ID’s page and copy nothing. Another provider: enter the OpenID Connect client you registered for StartEquity there.': 21,
   Disabled: 22,
   'Another provider': 23,
   'Issuer URL': 24,
@@ -54,7 +54,7 @@ const dict = {
   'Viewer Groups': 39,
   'Members of any of these provider groups sign in as viewers, unless an admin group applies. Names must match exactly.': 40,
   'Configure Single Sign-On': 41,
-  'Let your team sign in through an OpenID Connect provider, with their role from its groups. Everyone else, such as outside investors, keeps signing in with a password.': 42,
+  'Let your team sign in through an OpenID Connect provider, with their role from its groups.': 42,
   'Register StartEquity with your provider': 43,
   'Register these addresses with the provider. Open StartEquity at the Primary URL for single sign-on. If the address changes, register it again.': 44,
   'Redirect URI': 45,

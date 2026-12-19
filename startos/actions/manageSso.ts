@@ -33,7 +33,7 @@ export const inputSpec = InputSpec.of({
   sso: Value.union({
     name: i18n('Single Sign-On'),
     description: i18n(
-      'Let your team sign in through a provider, beside their passwords. Pocket ID on this server: StartEquity registers itself; you run one task on Pocket ID’s page and copy nothing. Another provider: enter the OpenID Connect client you registered for StartEquity there.',
+      'Let your team sign in through a provider. Pocket ID on this server: StartEquity registers itself; you run one task on Pocket ID’s page and copy nothing. Another provider: enter the OpenID Connect client you registered for StartEquity there.',
     ),
     default: 'disabled',
     variants: Variants.of({
@@ -122,7 +122,7 @@ export const manageSso = sdk.Action.withInput(
   async () => ({
     name: i18n('Configure Single Sign-On'),
     description: i18n(
-      'Let your team sign in through an OpenID Connect provider, with their role from its groups. Everyone else, such as outside investors, keeps signing in with a password.',
+      'Let your team sign in through an OpenID Connect provider, with their role from its groups.',
     ),
     warning: null,
     allowedStatuses: 'any',
