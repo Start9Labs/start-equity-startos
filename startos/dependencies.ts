@@ -9,9 +9,9 @@ const pocketId = sdk.Dependency.optional(pocketIdPackage, {
   ),
   metadata: {
     title: 'Pocket ID',
-    icon: 'https://raw.githubusercontent.com/Start9Labs/pocket-id-startos/f30a7becad2977cdd85719ad46bb15c6e52411e9/icon.svg',
+    icon: 'https://raw.githubusercontent.com/Start9Labs/pocket-id-startos/295de4de684d3137ca327ec7aa02a480c6578e02/icon.svg',
   },
-  versionRange: '>=3.2.0:3',
+  versionRange: '>=3.2.0:4',
   kind: 'running',
   healthChecks: ['primary'],
   enabled: async ({ effects }) =>
