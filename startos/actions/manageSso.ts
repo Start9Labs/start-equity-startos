@@ -1,8 +1,9 @@
+import { randomBytes } from 'node:crypto'
 import { storeJson } from '../fileModels/store.json'
 import { i18n } from '../i18n'
 import { readPublicOrigin } from '../primaryUrl'
 import { sdk } from '../sdk'
-import { parseHttpsUrl } from '../utils'
+import { oidcPaths, parseHttpsUrl, pocketIdGroups } from '../utils'
 
 const { InputSpec, List, Value, Variants } = sdk
 const issuerFormat = i18n(
@@ -32,13 +33,17 @@ export const inputSpec = InputSpec.of({
   sso: Value.union({
     name: i18n('Single Sign-On'),
     description: i18n(
-      'Let people sign in through an OpenID Connect provider, such as Pocket ID, beside their passwords.',
+      'Let your team sign in through a provider, beside their passwords. Pocket ID on this server: StartEquity registers itself; you run one task on Pocket ID’s page and copy nothing. Another provider: enter the OpenID Connect client you registered for StartEquity there.',
     ),
     default: 'disabled',
     variants: Variants.of({
       disabled: { name: i18n('Disabled'), spec: InputSpec.of({}) },
-      enabled: {
-        name: i18n('Enabled'),
+      'this-server': {
+        name: i18n('Pocket ID on this server'),
+        spec: InputSpec.of({}),
+      },
+      'other-provider': {
+        name: i18n('Another provider'),
         spec: InputSpec.of({
           issuer: Value.text({
             name: i18n('Issuer URL'),
@@ -128,23 +133,22 @@ export const manageSso = sdk.Action.withInput(
   inputSpec,
 
   async () => {
-    const sso = await storeJson.read((s) => s.sso).once()
+    const store = await storeJson
+      .read(({ pocketId, sso }) => ({ pocketId, sso }))
+      .once()
     return {
-      sso: sso
-        ? { selection: 'enabled' as const, value: sso }
-        : { selection: 'disabled' as const, value: {} },
+      sso: store?.pocketId
+        ? { selection: 'this-server' as const, value: {} }
+        : store?.sso
+          ? { selection: 'other-provider' as const, value: store.sso }
+          : { selection: 'disabled' as const, value: {} },
     }
   },
 
   async ({ effects, input }) => {
     if (input.sso.selection === 'disabled') {
-      await storeJson.merge(effects, { sso: null })
+      await storeJson.merge(effects, { sso: null, pocketId: null })
       return
-    }
-    const sso = input.sso.value
-    const issuer = parseHttpsUrl(sso.issuer)
-    if (!issuer || issuer.username || issuer.password) {
-      throw new Error(issuerFormat)
     }
     const origin = await readPublicOrigin(effects).once()
     if (!origin) {
@@ -154,8 +158,35 @@ export const manageSso = sdk.Action.withInput(
         ),
       )
     }
+    if (input.sso.selection === 'this-server') {
+      const current = await storeJson.read((s) => s.pocketId).once()
+      await storeJson.merge(effects, {
+        sso: null,
+        pocketId: {
+          issuer: current?.issuer ?? '',
+          clientSecret:
+            current?.clientSecret || randomBytes(32).toString('base64url'),
+        },
+        pocketIdRequested: '',
+      })
+      return {
+        version: '1' as const,
+        title: i18n('Register StartEquity with Pocket ID'),
+        message: i18n(
+          'In Pocket ID, create the company-wide group named ${group} with display name ${label} if you have none, then run the Register an App task if one is shown. Put admins in that group or “StartEquity: Admin”, and viewers in “StartEquity: Viewer”. Someone who already has a StartEquity account keeps it when their verified Pocket ID email is the one they sign in with here.',
+          { group: pocketIdGroups.sharedAdmins, label: 'Admins' },
+        ),
+        result: null,
+      }
+    }
+
+    const sso = input.sso.value
+    const issuer = parseHttpsUrl(sso.issuer)
+    if (!issuer || issuer.username || issuer.password) {
+      throw new Error(issuerFormat)
+    }
     // OIDC discovery compares the full issuer URL, including trailing slashes.
-    await storeJson.merge(effects, { sso })
+    await storeJson.merge(effects, { sso, pocketId: null })
 
     const url = (name: string, path: string) => ({
       type: 'single' as const,
@@ -176,8 +207,8 @@ export const manageSso = sdk.Action.withInput(
       result: {
         type: 'group' as const,
         value: [
-          url(i18n('Redirect URI'), '/_api/auth/sso/callback'),
-          url(i18n('Back-channel logout URI'), '/_api/auth/sso/backchannel'),
+          url(i18n('Redirect URI'), oidcPaths.callback),
+          url(i18n('Back-channel logout URI'), oidcPaths.backchannelLogout),
         ],
       },
     }

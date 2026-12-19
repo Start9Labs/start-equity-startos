@@ -60,21 +60,23 @@ One volume, holding everything the server keeps.
 | ------ | ----------- | ------------------- |
 | `main` | `/data`     | The SQLite database |
 
-| Path                    | Contents                                                                                                      |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Path                    | Contents                                                                                              |
+| ----------------------- | ----------------------------------------------------------------------------------------------------- |
 | `/data/start-equity.db` | Users, sessions, invitations, every saved version of the cap table, and the change log (plus WAL/SHM) |
-| `/data/documents/`      | Attached documents' files, each stored once under its MD5                                                     |
-| `/data/store.json`      | The package's own settings: SMTP, the primary URL and single sign-on                                          |
+| `/data/documents/`      | Attached documents' files, each stored once under its MD5                                             |
+| `/data/store.json`      | The package's own settings: SMTP, the primary URL and single sign-on                                  |
 
 The database applies its own schema migrations at server start, so an image update needs no migration from the package.
 
 ## File Models
 
-`store.json` (`startos/fileModels/store.json.ts`) holds `smtp`, the SDK's SMTP selection (`smtpShape`): disabled, system with an optional custom From, or custom; `primaryUrl`, the chosen address or null; and `sso`, the OpenID Connect provider or null. Init seeds SMTP disabled; an unreadable value reads as disabled or null. StartEquity itself keeps everything else in its database.
+`store.json` (`startos/fileModels/store.json.ts`) holds `smtp`, the SDK's SMTP selection (`smtpShape`): disabled, system with an optional custom From, or custom; `primaryUrl`, the chosen address or null; `sso`, another OpenID Connect provider or null; and `pocketId`, set instead of `sso` while single sign-on uses the Pocket ID on this server: its issuer, which init keeps at Pocket ID's primary URL, and the generated client secret. `pocketIdRegistrationKey`, generated once, proves StartEquity's ownership of its client there, and `pocketIdRequested` is a fingerprint of the last registration request raised. Init seeds SMTP disabled; an unreadable value reads as disabled or null. StartEquity itself keeps everything else in its database.
 
 ## Dependencies
 
-None.
+| Package     | Required                                                                       | Version     | Health check | Used for                                                                                              |
+| ----------- | ------------------------------------------------------------------------------ | ----------- | ------------ | ----------------------------------------------------------------------------------------------------- |
+| `pocket-id` | only while **Configure Single Sign-On** is set to **Pocket ID on this server** | `>=3.2.0:3` | `primary`    | The team's sign-in. StartEquity raises Pocket ID's **Register an App** task and reads its primary URL |
 
 ## Network Access and Interfaces
 
@@ -129,20 +131,33 @@ Choose the Web UI origin that email recipients and single-sign-on users can reac
 
 ### Configure Single Sign-On
 
-Run this after registering StartEquity with the provider. The provider must accept the default `openid email profile groups` scopes and supply a `groups` claim for staff roles. StartEquity matches groups exactly at sign-in; a role with an empty list has no provider group grants. The provider must be able to reach the back-channel logout address to end sessions.
+Disabled, **Pocket ID on this server**, or **Another provider**. Both need the primary URL's origin.
 
-- **What it changes:** `sso` in `store.json`; changed settings restart the daemon. Disabling single sign-on or changing issuer or client ID ends single-sign-on sessions. Disabling does not unlink accounts or restore their passwords.
+**Pocket ID on this server** generates the client secret and enables the `pocket-id` dependency. Init (`startos/init/pocketId.ts`) takes the issuer from Pocket ID's primary URL and raises its **Register an App** task (`important`) with client ID `startos-start-equity`, PKCE, the redirect URI at the primary URL, the back-channel logout URI at StartEquity's bridge address, and the groups below. Running the task creates or updates the client. Only members of these groups may sign in through Pocket ID:
+
+| Pocket ID group        | Shown as              | Role   |
+| ---------------------- | --------------------- | ------ |
+| `start-equity--admin`  | StartEquity: Admin    | Admin  |
+| `admins`, company-wide | as named in Pocket ID | Admin  |
+| `start-equity--viewer` | StartEquity: Viewer   | Viewer |
+
+Registration creates StartEquity's own groups if missing, but `admins` must exist first, or it stops and names it. StartEquity reads the groups at each sign-in.
+
+**Another provider** is for a client registered by hand. The provider must accept the default `openid email profile groups` scopes and supply a `groups` claim for staff roles. StartEquity matches groups exactly at sign-in; a role with an empty list has no provider group grants. The provider must be able to reach the back-channel logout address to end sessions.
+
+- **What it changes:** `sso` or `pocketId` in `store.json`, clearing the other; changed settings restart the daemon. Disabling single sign-on or changing issuer or client ID ends single-sign-on sessions. Disabling does not unlink accounts or restore their passwords.
 - **Availability:** any status.
-- **Repeat safety:** each run replaces the settings; the form opens with the current ones.
-- **Outputs:** when enabled, the redirect URI (`/_api/auth/sso/callback`) and back-channel logout URI (`/_api/auth/sso/backchannel`) on the primary URL, to register with the provider.
+- **Repeat safety:** each run replaces the settings; the form opens with the current ones. Saving **Pocket ID on this server** again keeps the client secret and raises **Register an App** again, for a client changed or deleted in Pocket ID.
+- **Outputs:** for another provider, the redirect URI (`/_api/auth/sso/callback`) and back-channel logout URI (`/_api/auth/sso/backchannel`) on the primary URL, to register with the provider.
 
 ## Tasks
 
-One task, raised once, at install.
+One task of its own, raised once, at install, and one on Pocket ID.
 
-| Task               | Severity   | Raised when | Cleared when    |
-| ------------------ | ---------- | ----------- | --------------- |
-| Set Admin Password | `critical` | Install     | The action runs |
+| Task                           | Severity    | Raised when                                                                                                                                                                                              | Cleared when                                                                       |
+| ------------------------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Set Admin Password             | `critical`  | Install                                                                                                                                                                                                  | The action runs                                                                    |
+| Register an App (on Pocket ID) | `important` | Single sign-on uses the Pocket ID on this server and the request (secret, addresses or groups) differs from the last raised, the action is saved again, or StartEquity is reinstalled with its data kept | It runs for client `startos-start-equity`, or single sign-on leaves that Pocket ID |
 
 Once set, the password can only be replaced, never removed, so nothing re-raises the task: an update keeps the database, and a restore brings back the password with it.
 
@@ -160,12 +175,13 @@ The health endpoint answers once the server has opened its database and is liste
 
 The `main` volume is copied wholesale — `sdk.Backups.ofVolumes('main')`. StartOS stops the service while it backs up, so the SQLite database is copied at rest, with every saved version of the cap table, every user, and every attached document.
 
-The admin password's hash comes back with the database, so the password from before the backup still works. If the restored service has a different primary origin, update the provider's registered URLs.
+The admin password's hash comes back with the database, so the password from before the backup still works. If the restored service has a different primary origin, update the provider's registered URLs; with Pocket ID on this server, run the new **Register an App** task. A restore brings back the last request's fingerprint but not a task still pending then: save **Configure Single Sign-On** again to raise it.
 
 ## Limitations and Differences
 
 1. **Only the `admin` account is provisioned by the package.** Invite other password accounts from StartEquity.
 2. **There is no way to set a chosen admin password in the action.** It generates one; it takes no input.
+3. **Uninstalling StartEquity removes its client from the Pocket ID on this server only if Pocket ID is running and single sign-on still uses it.** Otherwise the client stays, and a fresh install's registration is refused until it is deleted there. The groups and their members always stay.
 
 ---
 
@@ -183,7 +199,7 @@ subcontainers:
 volumes:
   main: /data
 file_models:
-  - store.json # smtp selection, primaryUrl, sso
+  - store.json # smtp selection, primaryUrl, sso, pocketId and its registration
 startos_managed_env_vars:
   - SMTP_HOST
   - SMTP_PORT
@@ -200,7 +216,8 @@ startos_managed_env_vars:
   - OIDC_ADMIN_GROUPS
   - OIDC_VIEWER_GROUPS
   - NODE_EXTRA_CA_CERTS
-dependencies: []
+dependencies:
+  - pocket-id # optional, running while single sign-on uses it, health check primary
 interfaces:
   ui: { type: ui, port: 3000 }
 actions:
@@ -210,6 +227,7 @@ actions:
   - manage-sso
 tasks:
   - { action: set-admin-password, severity: critical }
+  - { action: register-app, package: pocket-id, severity: important }
 health_checks:
   - primary # displayed "Web Interface"
 ```

@@ -33,9 +33,9 @@ const dict = {
   'Primary URL': 18,
   'Pick the address the people you email use to reach StartEquity. Only HTTPS addresses are offered.': 19,
   'Single Sign-On': 20,
-  'Let people sign in through an OpenID Connect provider, such as Pocket ID, beside their passwords.': 21,
+  'Let your team sign in through a provider, beside their passwords. Pocket ID on this server: StartEquity registers itself; you run one task on Pocket ID’s page and copy nothing. Another provider: enter the OpenID Connect client you registered for StartEquity there.': 21,
   Disabled: 22,
-  Enabled: 23,
+  'Another provider': 23,
   'Issuer URL': 24,
   'The provider’s address, as its OpenID Connect discovery document names it. StartEquity must be able to reach it and trust its certificate.': 25,
   'Enter an HTTPS issuer URL without credentials, a query, or a fragment': 26,
@@ -62,6 +62,15 @@ const dict = {
   'Enter a group name without commas or surrounding spaces': 47,
   'Cannot be blank': 48,
   'Enable an HTTPS domain or .local address for the Web UI before configuring single sign-on.': 49,
+  'Pocket ID on this server': 50,
+  'Register StartEquity with Pocket ID': 51,
+  'In Pocket ID, create the company-wide group named ${group} with display name ${label} if you have none, then run the Register an App task if one is shown. Put admins in that group or “StartEquity: Admin”, and viewers in “StartEquity: Viewer”. Someone who already has a StartEquity account keeps it when their verified Pocket ID email is the one they sign in with here.': 52,
+
+  // dependencies.ts
+  'Where your team signs in, when Configure Single Sign-On uses the Pocket ID on this server.': 53,
+
+  // init/pocketId.ts
+  'Register StartEquity with Pocket ID, so your team can sign in with the groups that give their roles.': 54,
 } as const
 
 /**
