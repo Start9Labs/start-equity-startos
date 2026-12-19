@@ -1,7 +1,8 @@
 {
   "name": "start-equity-startos",
   "dependencies": {
-    "@start9labs/start-sdk": "5.0.1"
+    "@start9labs/start-sdk": "5.0.1",
+    "pocket-id-startos": "github:Start9Labs/pocket-id-startos#next"
   },
   "overrides": {
     "@start9labs/start-sdk": "$@start9labs/start-sdk"

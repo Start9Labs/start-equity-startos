@@ -31,8 +31,18 @@ If you sign in with a password, change your password and sign-in email from the 
 - **Set Admin Password** — generates a new password for `admin` and shows it once. Running it again replaces the password, and signs out every browser signed in as `admin`.
 - **Configure SMTP** — lets StartEquity email invitations, password resets and requests to accept a security, using your server's SMTP settings or your own. Leave it disabled to send invitation links yourself.
 - **Set Primary URL** — choose the HTTPS address people use for single sign-on, password resets and requests to accept a security.
-- **Configure Single Sign-On** — let your team sign in through an OpenID Connect provider, such as Pocket ID. People who are not linked to the provider keep signing in with a password.
-  1. Set the Primary URL to a Web UI address your team can reach. In your provider, register that address plus `/_api/auth/sso/callback` as the redirect URI and plus `/_api/auth/sso/backchannel` as the back-channel logout URI.
+- **Configure Single Sign-On** — let your team sign in through Pocket ID or another OpenID Connect provider. People who are not linked to the provider keep signing in with a password. Set the Primary URL to a Web UI address your team can reach first.
+
+With **Pocket ID on this server**:
+
+  1. In Pocket ID, under **Groups**, create the company-wide group with the name **admins** and display name **Admins**, if you have none.
+  2. Run **Configure Single Sign-On** and choose **Pocket ID on this server**. Then run the **Register an App** task on Pocket ID's page; everything in it is filled in.
+  3. In Pocket ID, put people in groups: **Admins** or **StartEquity: Admin** for admins, **StartEquity: Viewer** for viewers. Only they can sign in through Pocket ID. Someone who already has a StartEquity account keeps it if they sign in here with the email that is verified for them in Pocket ID.
+  4. Open StartEquity at the Primary URL to sign in. If that address changes, run the new **Register an App** task. If StartEquity's client is changed or deleted in Pocket ID, save **Pocket ID on this server** again to bring the task back.
+
+With **Another provider**:
+
+  1. In your provider, register that address plus `/_api/auth/sso/callback` as the redirect URI and plus `/_api/auth/sso/backchannel` as the back-channel logout URI.
   2. Run **Configure Single Sign-On** with the provider's issuer URL and the registered client ID and secret. Name the groups that should sign in as admins or viewers. Leave a list empty to grant none of that role through groups.
   3. Open StartEquity at the Primary URL to sign in through the provider. If that address changes, update the URIs at the provider.
 

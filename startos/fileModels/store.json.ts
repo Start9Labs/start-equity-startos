@@ -19,6 +19,15 @@ const shape = z.looseObject({
     })
     .nullable()
     .catch(null),
+  /** Sign-in through the Pocket ID on this server, instead of `sso`; init keeps the issuer. */
+  pocketId: z
+    .looseObject({ issuer: z.string().catch(''), clientSecret: z.string() })
+    .nullable()
+    .catch(null),
+  /** Proves StartEquity's ownership of its client in the Pocket ID on this server. */
+  pocketIdRegistrationKey: z.string().catch(''),
+  /** Fingerprint of the last Register an App request raised. Empty requests registration. */
+  pocketIdRequested: z.string().catch(''),
 })
 
 export const storeJson = FileHelper.json(

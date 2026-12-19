@@ -3,7 +3,13 @@ import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { readPublicOrigin } from './primaryUrl'
 import { sdk } from './sdk'
-import { chownCommand, mounts, oidcGroupEnv, uiPort } from './utils'
+import {
+  chownCommand,
+  mounts,
+  oidcGroupEnv,
+  oidcSettings,
+  uiPort,
+} from './utils'
 
 export const main = sdk.setupMain(async ({ effects }) => {
   console.info(i18n('Starting StartEquity'))
@@ -27,7 +33,10 @@ export const main = sdk.setupMain(async ({ effects }) => {
   }
 
   const origin = await readPublicOrigin(effects).const()
-  const sso = await storeJson.read((s) => s.sso).const(effects)
+  const providers = await storeJson
+    .read(({ pocketId, sso }) => ({ pocketId, sso }))
+    .const(effects)
+  const sso = providers && oidcSettings(providers)
 
   const subcontainer = sdk.SubContainer.of(
     effects,
