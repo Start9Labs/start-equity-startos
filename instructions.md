@@ -32,6 +32,17 @@ With email set up, choose **Sign in with email** on the sign-in page to get a li
 - **Configure SMTP** — lets StartEquity email sign-in links, invitations, password resets and requests to accept a security, using your server's SMTP settings or your own. Leave it disabled to send invitation links yourself.
 - **Set Primary URL** — choose the HTTPS address people use for single sign-on, emailed sign-in links, password resets and requests to accept a security.
 - **Configure Single Sign-On** — let your team sign in through Pocket ID or another OpenID Connect provider. People who are not linked to the provider keep signing in by email or password. Set the Primary URL to a Web UI address your team can reach first.
+- **Configure Agreement Signing** — have holders sign agreements through the Documenso or DocuSeal on this server.
+
+To have holders sign agreements:
+
+1. Install Documenso or DocuSeal, set it up, and choose a Primary URL for it that your holders can reach. That is where they sign.
+2. Run **Configure Agreement Signing** and choose it.
+3. In that service, create an API key: in Documenso, under **Team Settings → API Tokens**; in DocuSeal, under **Settings → API**.
+4. In StartEquity, open **Agreements** and connect the service with the key. The page explains how to make a template and checks yours.
+5. Choose an agreement when you draft a security, or set a plan's default from its menu under **Plans**. After you issue, the security's page has the signing links to pass on. Once everyone has signed, StartEquity records the acceptance and attaches the signed PDF.
+
+To change services, first open **Agreements** in StartEquity and disconnect the current one.
 
 With **Pocket ID on this server**:
 

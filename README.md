@@ -48,7 +48,7 @@ One upstream image, unmodified, running its own entrypoint and command.
 | `start-equity-sub`   | The `chown` oneshot, then the `primary` daemon — attach here  |
 | `set-admin-password` | Temporary, created by the action of the same name for its run |
 
-The image is a Node server (`node build/index.js`, working directory `/app/server`) that serves both the API under `/_api` and the web app, as the image's `node` user. It takes its settings from the image's own environment: `PORT` defaults to 3000 and `DATA_DIR` is `/data`. The package sets the `SMTP_*` variables (host, port, security, username, password, from) from [Configure SMTP](#configure-smtp), and none when SMTP is disabled; `PUBLIC_ORIGIN` from [Set Primary URL](#set-primary-url); and the `OIDC_*` variables from [Configure Single Sign-On](#configure-single-sign-on), and none when it is disabled. The daemon restarts when those environment values change. With single sign-on enabled, `NODE_EXTRA_CA_CERTS` points to the StartOS root CA written to `/app/startos-root-ca.crt` in the subcontainer; Node also keeps its public roots.
+The image is a Node server (`node build/index.js`, working directory `/app/server`) that serves both the API under `/_api` and the web app, as the image's `node` user. It takes its settings from the image's own environment: `PORT` defaults to 3000 and `DATA_DIR` is `/data`. The package sets the `SMTP_*` variables (host, port, security, username, password, from) from [Configure SMTP](#configure-smtp), and none when SMTP is disabled; `PUBLIC_ORIGIN` from [Set Primary URL](#set-primary-url); and the `OIDC_*` variables from [Configure Single Sign-On](#configure-single-sign-on), and none when it is disabled; and `SIGNING_SERVICE` and `SIGNING_ADDRESS` from [Configure Agreement Signing](#configure-agreement-signing), and neither while no service is chosen or the chosen one isn't installed. The daemon restarts when those environment values change. With single sign-on enabled, `NODE_EXTRA_CA_CERTS` points to the StartOS root CA written to `/app/startos-root-ca.crt` in the subcontainer; Node also keeps its public roots.
 
 Before the daemon starts, the `chown` oneshot runs `chown -R node:node /data` as root, so the server can write to the volume StartOS mounts there.
 
@@ -64,19 +64,21 @@ One volume, holding everything the server keeps.
 | ----------------------- | ----------------------------------------------------------------------------------------------------- |
 | `/data/start-equity.db` | Users, sessions, invitations, every saved version of the cap table, and the change log (plus WAL/SHM) |
 | `/data/documents/`      | Attached documents' files, each stored once under its MD5                                             |
-| `/data/store.json`      | The package's own settings: SMTP, the primary URL and single sign-on                                  |
+| `/data/store.json`      | The package's own settings: SMTP, the primary URL, single sign-on and the signing service             |
 
 The database applies its own schema migrations at server start, so an image update needs no migration from the package.
 
 ## File Models
 
-`store.json` (`startos/fileModels/store.json.ts`) holds `smtp`, the SDK's SMTP selection (`smtpShape`): disabled, system with an optional custom From, or custom; `primaryUrl`, the chosen address or null; `sso`, another OpenID Connect provider or null; and `pocketId`, set instead of `sso` while single sign-on uses the Pocket ID on this server: its issuer, which init keeps at Pocket ID's primary URL, and the generated client secret. `pocketIdRegistrationKey`, generated once, proves StartEquity's ownership of its client there, and `pocketIdRequested` is a fingerprint of the last registration request raised. Init seeds SMTP disabled; an unreadable value reads as disabled or null. StartEquity itself keeps everything else in its database.
+`store.json` (`startos/fileModels/store.json.ts`) holds `smtp`, the SDK's SMTP selection (`smtpShape`): disabled, system with an optional custom From, or custom; `primaryUrl`, the chosen address or null; `sso`, another OpenID Connect provider or null; and `pocketId`, set instead of `sso` while single sign-on uses the Pocket ID on this server: its issuer, which init keeps at Pocket ID's primary URL, and the generated client secret. `pocketIdRegistrationKey`, generated once, proves StartEquity's ownership of its client there, and `pocketIdRequested` is a fingerprint of the last registration request raised. `signing` is `documenso`, `docuseal` or null. Init seeds SMTP disabled; an unreadable value reads as disabled or null. StartEquity itself keeps everything else in its database.
 
 ## Dependencies
 
-| Package     | Required                                                                       | Version     | Health check | Used for                                                                                              |
-| ----------- | ------------------------------------------------------------------------------ | ----------- | ------------ | ----------------------------------------------------------------------------------------------------- |
-| `pocket-id` | only while **Configure Single Sign-On** is set to **Pocket ID on this server** | `>=3.2.0:4` | `primary`    | The team's sign-in. StartEquity raises Pocket ID's **Register an App** task and reads its primary URL |
+| Package     | Required                                                                       | Version      | Health check | Used for                                                                                              |
+| ----------- | ------------------------------------------------------------------------------ | ------------ | ------------ | ----------------------------------------------------------------------------------------------------- |
+| `pocket-id` | only while **Configure Single Sign-On** is set to **Pocket ID on this server** | `>=3.2.0:4`  | `primary`    | The team's sign-in. StartEquity raises Pocket ID's **Register an App** task and reads its primary URL |
+| `documenso` | only while **Configure Agreement Signing** is set to **Documenso**             | `>=2.23.1:0` | `documenso`  | Holders' agreements, over its API at its bridge address                                               |
+| `docuseal`  | only while **Configure Agreement Signing** is set to **DocuSeal**              | `>=3.4.4:0`  | `primary`    | Holders' agreements, over its API at its bridge address                                               |
 
 ## Network Access and Interfaces
 
@@ -100,7 +102,7 @@ A fresh database has no cap table: an admin sees "No cap table yet", with an **I
 
 ## Actions
 
-Four actions: the admin password, which is both the setup step and the rotation step, SMTP, the primary URL and single sign-on.
+Five actions: the admin password, which is both the setup step and the rotation step, SMTP, the primary URL, single sign-on and agreement signing.
 
 ### Set Admin Password
 
@@ -149,6 +151,17 @@ Registration creates StartEquity's own groups if missing, but `admins` must exis
 - **Availability:** any status.
 - **Repeat safety:** each run replaces the settings; the form opens with the current ones. Saving **Pocket ID on this server** again keeps the client secret and raises **Register an App** again, for a client changed or deleted in Pocket ID.
 - **Outputs:** for another provider, the redirect URI (`/_api/auth/sso/callback`) and back-channel logout URI (`/_api/auth/sso/backchannel`) on the primary URL, to register with the provider.
+
+### Configure Agreement Signing
+
+None, **Documenso** or **DocuSeal**, meaning the one installed on this server. It enables that dependency and passes StartEquity the service's bridge address, followed if it changes (`startos/signing.ts`). An admin then connects the service on StartEquity's **Agreements** page with an API key made there; StartEquity keeps the key in its database. The links holders sign at come from the service's own primary URL, so holders must be able to reach that.
+
+- **What it changes:** `signing` in `store.json`. The daemon restarts with the new `SIGNING_*` environment. A connection made to the previous choice stops working, and its open agreements can't be followed, until that choice is restored; disconnect it in StartEquity first.
+- **Availability:** any status.
+- **Repeat safety:** each run replaces the choice; the form opens with the current one.
+- **Outputs:** the next step, on the Agreements page.
+
+With **None**, StartEquity's Agreements page takes any Documenso or DocuSeal address, for one that runs elsewhere.
 
 ## Tasks
 
@@ -199,7 +212,7 @@ subcontainers:
 volumes:
   main: /data
 file_models:
-  - store.json # smtp selection, primaryUrl, sso, pocketId and its registration
+  - store.json # smtp selection, primaryUrl, sso, pocketId and its registration, signing
 startos_managed_env_vars:
   - SMTP_HOST
   - SMTP_PORT
@@ -215,9 +228,13 @@ startos_managed_env_vars:
   - OIDC_NAME
   - OIDC_ADMIN_GROUPS
   - OIDC_VIEWER_GROUPS
+  - SIGNING_SERVICE
+  - SIGNING_ADDRESS
   - NODE_EXTRA_CA_CERTS
 dependencies:
   - pocket-id # optional, running while single sign-on uses it, health check primary
+  - documenso # optional, running while agreement signing uses it, health check documenso
+  - docuseal # optional, running while agreement signing uses it, health check primary
 interfaces:
   ui: { type: ui, port: 3000 }
 actions:
@@ -225,6 +242,7 @@ actions:
   - manage-smtp
   - set-primary-url
   - manage-sso
+  - manage-signing
 tasks:
   - { action: set-admin-password, severity: critical }
   - { action: register-app, package: pocket-id, severity: important }

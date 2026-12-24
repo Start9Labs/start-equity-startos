@@ -28,6 +28,8 @@ const shape = z.looseObject({
   pocketIdRegistrationKey: z.string().catch(''),
   /** Fingerprint of the last Register an App request raised. Empty requests registration. */
   pocketIdRequested: z.string().catch(''),
+  /** The service on this server that collects signatures. */
+  signing: z.enum(['documenso', 'docuseal']).nullable().catch(null),
 })
 
 export const storeJson = FileHelper.json(

@@ -3,6 +3,7 @@ import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { readPublicOrigin } from './primaryUrl'
 import { sdk } from './sdk'
+import { signingEnv } from './signing'
 import {
   chownCommand,
   mounts,
@@ -38,6 +39,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
     .const(effects)
   const sso = providers && oidcSettings(providers)
 
+  const signing = await signingEnv(effects)
+
   const subcontainer = sdk.SubContainer.of(
     effects,
     { imageId: 'start-equity' },
@@ -63,6 +66,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         command: sdk.useEntrypoint(),
         env: {
           ...(origin && { PUBLIC_ORIGIN: origin }),
+          ...signing,
           ...(mail && {
             SMTP_HOST: mail.host,
             SMTP_PORT: String(mail.port),
