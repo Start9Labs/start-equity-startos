@@ -162,7 +162,7 @@ Registration creates StartEquity's own groups if missing, but `admins` must exis
 - **On another server:** the form takes the service, its web address and an API key made there. StartEquity must reach that address and, over HTTPS, trust its certificate with Node's public roots.
 - **What it changes:** `signing` or `signingElsewhere` in `store.json`, clearing the other. The daemon restarts with the new `SIGNING_*` environment, `SIGNING_SERVICE=none` for **Not used**. StartEquity finishes the agreements open at the previous service before it switches; an admin can give those up on the Agreements page.
 - **Availability:** any status.
-- **Repeat safety:** the form opens with the current choice. Saving a service on this server again keeps its key and raises **Connect an App** again, for a service reinstalled without its data. In that case also choose **Start over** on the Agreements page: the new installation doesn't know the old templates and documents.
+- **Repeat safety:** the form opens with the current choice. Saving a service on this server again keeps its key and raises **Connect an App** again. If the service lost its data, **Start over** on the Agreements page must finish before reauthorizing it: the old template and document IDs do not identify the same records in the replacement.
 - **Outputs:** for a service on this server, the next step.
 
 The links holders sign at come from the signing service's own primary URL, and links already sent don't change with it.
