@@ -3,20 +3,69 @@ import { i18n } from '../i18n'
 import { sdk } from '../sdk'
 import { signingServices } from '../signing'
 
-const { InputSpec, Value } = sdk
+const { InputSpec, Value, Variants } = sdk
 
 export const inputSpec = InputSpec.of({
-  signing: Value.select({
+  signing: Value.union({
     name: i18n('Signing Service'),
     description: i18n(
-      'The service on this server that holds your agreements and collects signatures.',
+      'The service that holds your agreements and collects signatures. On this server: run one task on its page and copy nothing. On another server: enter its address and an API key.',
     ),
-    values: {
-      none: i18n('None'),
-      documenso: signingServices.documenso.title,
-      docuseal: signingServices.docuseal.title,
-    },
     default: 'none',
+    variants: Variants.of({
+      none: { name: i18n('Not used'), spec: InputSpec.of({}) },
+      documenso: {
+        name: i18n('${service} on this server', { service: 'Documenso' }),
+        spec: InputSpec.of({}),
+      },
+      docuseal: {
+        name: i18n('${service} on this server', { service: 'DocuSeal' }),
+        spec: InputSpec.of({}),
+      },
+      elsewhere: {
+        name: i18n('On another server'),
+        spec: InputSpec.of({
+          service: Value.select({
+            name: i18n('Service'),
+            description: null,
+            values: {
+              documenso: signingServices.documenso.title,
+              docuseal: signingServices.docuseal.title,
+            },
+            default: 'documenso',
+          }),
+          address: Value.text({
+            name: i18n('Web Address'),
+            description: i18n(
+              'Where you open the service in a browser. With HTTPS, it needs a certificate that browsers trust without any setup.',
+            ),
+            required: true,
+            default: null,
+            placeholder: 'https://sign.example.com',
+            patterns: [
+              {
+                regex: 'https?://[^\\s?#@]+',
+                description: i18n(
+                  'Enter an http:// or https:// address without credentials, a query, or a fragment',
+                ),
+              },
+            ],
+          }),
+          apiKey: Value.text({
+            name: i18n('API Key'),
+            description: i18n(
+              'In Documenso: Team Settings → API Tokens. In DocuSeal: Settings → API.',
+            ),
+            required: true,
+            default: null,
+            masked: true,
+            patterns: [
+              { regex: '\\S+', description: i18n('Cannot contain spaces') },
+            ],
+          }),
+        }),
+      },
+    }),
   }),
 })
 
@@ -26,11 +75,9 @@ export const manageSigning = sdk.Action.withInput(
   async () => ({
     name: i18n('Configure Agreement Signing'),
     description: i18n(
-      'Have holders sign agreements through the Documenso or DocuSeal on this server.',
+      'Have holders sign agreements through Documenso or DocuSeal, on this server or another.',
     ),
-    warning: i18n(
-      'If StartEquity is already connected to a signing service on this server, disconnect it on StartEquity’s Agreements page before changing this. Agreements waiting to be signed can’t be followed otherwise.',
-    ),
+    warning: null,
     allowedStatuses: 'any',
     group: null,
     visibility: 'enabled',
@@ -38,21 +85,37 @@ export const manageSigning = sdk.Action.withInput(
 
   inputSpec,
 
-  async () => ({
-    signing:
-      (await storeJson.read((s) => s.signing).once()) ?? ('none' as const),
-  }),
+  async () => {
+    const store = await storeJson
+      .read(({ signing, signingElsewhere }) => ({ signing, signingElsewhere }))
+      .once()
+    return {
+      signing: store?.signingElsewhere
+        ? { selection: 'elsewhere' as const, value: store.signingElsewhere }
+        : { selection: store?.signing ?? ('none' as const), value: {} },
+    }
+  },
 
-  async ({ effects, input }) => {
-    const signing = input.signing === 'none' ? null : input.signing
-    await storeJson.merge(effects, { signing })
-    if (!signing) return
-    const { title } = signingServices[signing]
+  async ({ effects, input: { signing } }) => {
+    if (signing.selection === 'none' || signing.selection === 'elsewhere') {
+      await storeJson.merge(effects, {
+        signing: null,
+        signingElsewhere:
+          signing.selection === 'elsewhere' ? signing.value : null,
+      })
+      return
+    }
+    await storeJson.merge(effects, {
+      signing: signing.selection,
+      signingElsewhere: null,
+      signingRequested: null,
+    })
+    const { title } = signingServices[signing.selection]
     return {
       version: '1' as const,
       title: i18n('Connect ${service}', { service: title }),
       message: i18n(
-        'Create an API key in ${service}. Then, in StartEquity, open Agreements and connect ${service} with it.',
+        'Install ${service} if you haven’t, set it up, and run the Connect an App task on its page. Then open Agreements in StartEquity.',
         { service: title },
       ),
       result: null,

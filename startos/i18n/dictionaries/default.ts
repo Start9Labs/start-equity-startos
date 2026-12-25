@@ -74,16 +74,27 @@ const dict = {
 
   // actions/manageSigning.ts
   'Signing Service': 55,
-  'The service on this server that holds your agreements and collects signatures.': 56,
-  None: 57,
-  'Configure Agreement Signing': 58,
-  'Have holders sign agreements through the Documenso or DocuSeal on this server.': 59,
-  'If StartEquity is already connected to a signing service on this server, disconnect it on StartEquity’s Agreements page before changing this. Agreements waiting to be signed can’t be followed otherwise.': 60,
-  'Connect ${service}': 61,
-  'Create an API key in ${service}. Then, in StartEquity, open Agreements and connect ${service} with it.': 62,
+  'The service that holds your agreements and collects signatures. On this server: run one task on its page and copy nothing. On another server: enter its address and an API key.': 56,
+  'Not used': 57,
+  '${service} on this server': 58,
+  'On another server': 59,
+  Service: 60,
+  'Web Address': 61,
+  'Where you open the service in a browser. With HTTPS, it needs a certificate that browsers trust without any setup.': 62,
+  'Enter an http:// or https:// address without credentials, a query, or a fragment': 63,
+  'API Key': 64,
+  'In Documenso: Team Settings → API Tokens. In DocuSeal: Settings → API.': 65,
+  'Cannot contain spaces': 66,
+  'Configure Agreement Signing': 67,
+  'Have holders sign agreements through Documenso or DocuSeal, on this server or another.': 68,
+  'Connect ${service}': 69,
+  'Install ${service} if you haven’t, set it up, and run the Connect an App task on its page. Then open Agreements in StartEquity.': 70,
 
   // dependencies.ts, signing
-  'Where holders sign their agreements, when Configure Agreement Signing uses it.': 63,
+  'Where holders sign their agreements, when Configure Agreement Signing uses it.': 71,
+
+  // signing.ts
+  'Let StartEquity send agreements to sign and collect them.': 72,
 } as const
 
 /**
