@@ -39,18 +39,14 @@ To have holders sign agreements:
 1. Install Documenso or DocuSeal on this server, create your account there, and choose a Primary URL for it that your holders can reach. That is where they sign.
 2. Run **Configure Agreement Signing** on StartEquity and choose it.
 3. Run the **Connect an App** task that appears on that service's page. There is nothing to copy.
-4. In StartEquity, open **Agreements**. The page explains how to make a template in the service and checks yours.
+4. In StartEquity, open **Agreements**. The page explains how to make a template in the service and checks yours. To offer only some of the service's templates, put them in a folder there named **StartEquity**. In Documenso you can also give StartEquity a team of its own: pick it when you run **Connect an App**, and StartEquity can't reach any other team's documents.
 5. Choose an agreement when you draft a security, or set a plan's default from its menu under **Plans**. After you issue, the security's page has the signing links to pass on. Once everyone has signed, StartEquity records the acceptance and attaches the signed PDF.
 
 If the service runs on another server, choose **On another server** in step 2 and enter its address and an API key made there: in Documenso, under **Team Settings → API Tokens**; in DocuSeal, under **Settings → API**. Then go on to step 4.
 
 You can change services at any time: StartEquity switches once the agreements open at the old one are signed or stopped. Until then, keep the old service installed and the signing links you've sent reachable. If the old one is gone for good, choose **Disconnect** on the **Agreements** page to give those agreements up.
 
-If you reinstalled the same service without its data:
-
-1. Save **Configure Agreement Signing** again, but leave the **Connect an App** task pending.
-2. In StartEquity, choose **Start over** on the **Agreements** page. This stops StartEquity from following the old agreements.
-3. Run **Connect an App** on the signing service's page, then choose templates from the new installation.
+If you reinstalled the same service without its data, save **Configure Agreement Signing** again and run the new **Connect an App** task. Agreements sent from the old installation can't be followed any more: if some were open, choose **Give up open agreements** on StartEquity's **Agreements** page. Then choose templates from the new installation.
 
 With **Pocket ID on this server**:
 
