@@ -44,9 +44,9 @@ To have holders sign agreements:
 
 If the service runs on another server, choose **On another server** in step 2 and enter its address and an API key made there: in Documenso, under **Team Settings → API Tokens**; in DocuSeal, under **Settings → API**. Then go on to step 4.
 
-You can change services at any time: StartEquity switches once the agreements open at the old one are signed or stopped. Until then, keep the old service installed and the signing links you've sent reachable. If the old one is gone for good, choose **Disconnect** on the **Agreements** page to give those agreements up.
+You can change services at any time: StartEquity switches once the agreements open at the old one are signed or stopped. Until then, keep the old service installed and the signing links you've sent reachable. If the old service is gone for good, use **Disconnect** or **Give up open agreements**, whichever appears on the **Agreements** page, to stop following its open agreements.
 
-If you reinstalled the same service without its data, save **Configure Agreement Signing** again and run the new **Connect an App** task. Agreements sent from the old installation can't be followed any more: if some were open, choose **Give up open agreements** on StartEquity's **Agreements** page. Then choose templates from the new installation.
+If you reinstalled the same service on this server without its data, save **Configure Agreement Signing** again and run the new **Connect an App** task. If StartEquity reports a failure on an open agreement from the old installation after reconnecting, choose **Give up open agreements** on the **Agreements** page. This stops StartEquity from following all open agreements and clears plan defaults. Then choose templates from the new installation.
 
 With **Pocket ID on this server**:
 
