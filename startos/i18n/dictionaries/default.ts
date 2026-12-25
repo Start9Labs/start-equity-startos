@@ -71,6 +71,19 @@ const dict = {
 
   // init/pocketId.ts
   'Register StartEquity with Pocket ID, so your team can sign in with the groups that give their roles.': 54,
+
+  // actions/manageSigning.ts
+  'Signing Service': 55,
+  'The service on this server that holds your agreements and collects signatures.': 56,
+  None: 57,
+  'Configure Agreement Signing': 58,
+  'Have holders sign agreements through the Documenso or DocuSeal on this server.': 59,
+  'If StartEquity is already connected to a signing service on this server, disconnect it on StartEquity’s Agreements page before changing this. Agreements waiting to be signed can’t be followed otherwise.': 60,
+  'Connect ${service}': 61,
+  'Create an API key in ${service}. Then, in StartEquity, open Agreements and connect ${service} with it.': 62,
+
+  // dependencies.ts, signing
+  'Where holders sign their agreements, when Configure Agreement Signing uses it.': 63,
 } as const
 
 /**

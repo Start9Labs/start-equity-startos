@@ -2,6 +2,8 @@
   "name": "start-equity-startos",
   "dependencies": {
     "@start9labs/start-sdk": "5.0.1",
+    "documenso-startos": "github:Start9Labs/documenso-startos#next",
+    "docuseal-startos": "github:Start9Labs/docuseal-startos#next",
     "pocket-id-startos": "github:Start9Labs/pocket-id-startos#next"
   },
   "overrides": {

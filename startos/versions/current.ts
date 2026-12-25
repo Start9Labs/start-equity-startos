@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.1.22:0',
+  version: '0.1.23:0',
   releaseNotes: {
     en_US:
-      'StartEquity 0.1.22: with SMTP configured, people can sign in with a link emailed to them, and someone you invite no longer needs a password, though they can still set one. The sign-in page shows single sign-on first and asks for an email or password only when you pick that. With the Pocket ID on this server, StartEquity brings its logo: run the new Register an App task. Requires StartOS 0.4.3.',
+      'StartEquity 0.1.23: holders can sign an agreement to accept a security, through the Documenso or DocuSeal on this server. Make your agreements as templates there, run the new Configure Agreement Signing action, then connect the service on StartEquity’s Agreements page. The signed PDF is attached to the security.',
     es_ES:
-      'StartEquity 0.1.22: con SMTP configurado, las personas pueden iniciar sesión con un enlace enviado a su correo, y quien recibe una invitación ya no necesita contraseña, aunque puede establecer una. La página de inicio de sesión muestra primero el inicio de sesión único y solo pide el correo o la contraseña cuando eliges esa opción. Con el Pocket ID de este servidor, StartEquity aporta su logotipo: ejecuta la nueva tarea Registrar una aplicación. Requiere StartOS 0.4.3.',
+      'StartEquity 0.1.23: los titulares pueden firmar un acuerdo para aceptar un título, con el Documenso o DocuSeal de este servidor. Crea allí tus acuerdos como plantillas, ejecuta la nueva acción Configurar la firma de acuerdos y conecta el servicio en la página Agreements de StartEquity. El PDF firmado se adjunta al título.',
     de_DE:
-      'StartEquity 0.1.22: Mit eingerichtetem SMTP können sich Personen über einen per E-Mail gesendeten Link anmelden, und wer eingeladen wird, braucht kein Passwort mehr, kann aber weiterhin eines festlegen. Die Anmeldeseite zeigt Single Sign-On zuerst und fragt erst nach E-Mail oder Passwort, wenn du das auswählst. Mit dem Pocket ID auf diesem Server bringt StartEquity sein Logo mit: Führe die neue Aufgabe „App registrieren“ aus. Erfordert StartOS 0.4.3.',
+      'StartEquity 0.1.23: Inhaber können eine Vereinbarung unterschreiben, um ein Wertpapier anzunehmen, über Documenso oder DocuSeal auf diesem Server. Lege deine Vereinbarungen dort als Vorlagen an, führe die neue Aktion „Unterzeichnung von Vereinbarungen einrichten“ aus und verbinde den Dienst auf der Seite „Agreements“ von StartEquity. Das unterschriebene PDF wird dem Wertpapier beigefügt.',
     pl_PL:
-      'StartEquity 0.1.22: po skonfigurowaniu SMTP można logować się linkiem wysłanym e-mailem, a zaproszona osoba nie potrzebuje już hasła, choć nadal może je ustawić. Strona logowania pokazuje najpierw logowanie jednokrotne i pyta o e-mail lub hasło dopiero po wybraniu tej opcji. Z Pocket ID na tym serwerze StartEquity dostarcza swoje logo: uruchom nowe zadanie „Zarejestruj aplikację”. Wymaga StartOS 0.4.3.',
+      'StartEquity 0.1.23: posiadacze mogą podpisać umowę, aby przyjąć papier wartościowy, przez Documenso lub DocuSeal na tym serwerze. Utwórz tam umowy jako szablony, uruchom nową akcję „Skonfiguruj podpisywanie umów”, a następnie połącz usługę na stronie Agreements w StartEquity. Podpisany PDF jest dołączany do papieru wartościowego.',
     fr_FR:
-      'StartEquity 0.1.22 : avec SMTP configuré, on peut se connecter par un lien reçu par e-mail, et une personne invitée n’a plus besoin de mot de passe, même si elle peut toujours en définir un. La page de connexion présente d’abord l’authentification unique et ne demande l’e-mail ou le mot de passe que si vous choisissez cette option. Avec le Pocket ID de ce serveur, StartEquity apporte son logo : exécutez la nouvelle tâche « Enregistrer une application ». Nécessite StartOS 0.4.3.',
+      'StartEquity 0.1.23 : les détenteurs peuvent signer un accord pour accepter un titre, avec le Documenso ou le DocuSeal de ce serveur. Créez-y vos accords comme modèles, exécutez la nouvelle action « Configurer la signature des accords », puis connectez le service sur la page Agreements de StartEquity. Le PDF signé est joint au titre.',
   },
   migrations: {
     up: async () => {},
