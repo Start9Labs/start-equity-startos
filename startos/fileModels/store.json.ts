@@ -28,8 +28,25 @@ const shape = z.looseObject({
   pocketIdRegistrationKey: z.string().catch(''),
   /** Fingerprint of the last Register an App request raised. Empty requests registration. */
   pocketIdRequested: z.string().catch(''),
-  /** The service on this server that collects signatures. */
+  /** The service on this server that collects signatures, instead of `signingElsewhere`. */
   signing: z.enum(['documenso', 'docuseal']).nullable().catch(null),
+  signingElsewhere: z
+    .looseObject({
+      service: z.enum(['documenso', 'docuseal']),
+      address: z.string(),
+      apiKey: z.string(),
+    })
+    .nullable()
+    .catch(null),
+  /** StartEquity's API key for each service on this server, which Connect an App gives it. */
+  signingKeys: z
+    .looseObject({
+      documenso: z.string().catch(''),
+      docuseal: z.string().catch(''),
+    })
+    .catch({ documenso: '', docuseal: '' }),
+  /** The service last asked to accept its key. Null asks again. */
+  signingRequested: z.enum(['documenso', 'docuseal']).nullable().catch(null),
 })
 
 export const storeJson = FileHelper.json(

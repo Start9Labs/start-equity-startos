@@ -32,17 +32,25 @@ With email set up, choose **Sign in with email** on the sign-in page to get a li
 - **Configure SMTP** — lets StartEquity email sign-in links, invitations, password resets and requests to accept a security, using your server's SMTP settings or your own. Leave it disabled to send invitation links yourself.
 - **Set Primary URL** — choose the HTTPS address people use for single sign-on, emailed sign-in links, password resets and requests to accept a security.
 - **Configure Single Sign-On** — let your team sign in through Pocket ID or another OpenID Connect provider. People who are not linked to the provider keep signing in by email or password. Set the Primary URL to a Web UI address your team can reach first.
-- **Configure Agreement Signing** — have holders sign agreements through the Documenso or DocuSeal on this server.
+- **Configure Agreement Signing** — have holders sign agreements through Documenso or DocuSeal, on this server or another.
 
 To have holders sign agreements:
 
-1. Install Documenso or DocuSeal, set it up, and choose a Primary URL for it that your holders can reach. That is where they sign.
-2. Run **Configure Agreement Signing** and choose it.
-3. In that service, create an API key: in Documenso, under **Team Settings → API Tokens**; in DocuSeal, under **Settings → API**.
-4. In StartEquity, open **Agreements** and connect the service with the key. The page explains how to make a template and checks yours.
+1. Install Documenso or DocuSeal on this server, create your account there, and choose a Primary URL for it that your holders can reach. That is where they sign.
+2. Run **Configure Agreement Signing** on StartEquity and choose it.
+3. Run the **Connect an App** task that appears on that service's page. There is nothing to copy.
+4. In StartEquity, open **Agreements**. The page explains how to make a template in the service and checks yours.
 5. Choose an agreement when you draft a security, or set a plan's default from its menu under **Plans**. After you issue, the security's page has the signing links to pass on. Once everyone has signed, StartEquity records the acceptance and attaches the signed PDF.
 
-Keep your signing service's data if you reinstall it. Before switching signing services or deleting the current service's data, let its open agreements finish or stop them in StartEquity. Then disconnect the service on StartEquity's **Agreements** page. Keep the address in existing signing links reachable until those agreements finish.
+If the service runs on another server, choose **On another server** in step 2 and enter its address and an API key made there: in Documenso, under **Team Settings → API Tokens**; in DocuSeal, under **Settings → API**. Then go on to step 4.
+
+You can change services at any time: StartEquity switches once the agreements open at the old one are signed or stopped. Until then, keep the old service installed and the signing links you've sent reachable. If the old one is gone for good, choose **Disconnect** on the **Agreements** page to give those agreements up.
+
+If you reinstalled the same service without its data:
+
+1. Save **Configure Agreement Signing** again, but leave the **Connect an App** task pending.
+2. In StartEquity, choose **Start over** on the **Agreements** page. This stops StartEquity from following the old agreements.
+3. Run **Connect an App** on the signing service's page, then choose templates from the new installation.
 
 With **Pocket ID on this server**:
 
