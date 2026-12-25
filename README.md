@@ -74,11 +74,13 @@ The database applies its own schema migrations at server start, so an image upda
 
 ## Dependencies
 
-| Package     | Required                                                                       | Version      | Health check | Used for                                                                                              |
-| ----------- | ------------------------------------------------------------------------------ | ------------ | ------------ | ----------------------------------------------------------------------------------------------------- |
-| `pocket-id` | only while **Configure Single Sign-On** is set to **Pocket ID on this server** | `>=3.2.0:4`  | `primary`    | The team's sign-in. StartEquity raises Pocket ID's **Register an App** task and reads its primary URL |
-| `documenso` | only while **Configure Agreement Signing** is set to **Documenso**             | `>=2.23.1:0` | `documenso`  | Holders' agreements, over its API at its bridge address                                               |
-| `docuseal`  | only while **Configure Agreement Signing** is set to **DocuSeal**              | `>=3.4.4:0`  | `primary`    | Holders' agreements, over its API at its bridge address                                               |
+StartOS warns when an enabled dependency is missing, incompatible, stopped, or unhealthy. These warnings do not block StartEquity from starting.
+
+| Package     | Enabled when                     | Health check | Used for                                                                                              |
+| ----------- | -------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------- |
+| `pocket-id` | Single sign-on uses Pocket ID    | `primary`    | The team's sign-in. StartEquity raises Pocket ID's **Register an App** task and reads its primary URL |
+| `documenso` | Agreement signing uses Documenso | `documenso`  | Holders' agreements, over its API at its bridge address                                               |
+| `docuseal`  | Agreement signing uses DocuSeal  | `primary`    | Holders' agreements, over its API at its bridge address                                               |
 
 ## Network Access and Interfaces
 
@@ -154,9 +156,11 @@ Registration creates StartEquity's own groups if missing, but `admins` must exis
 
 ### Configure Agreement Signing
 
-None, **Documenso** or **DocuSeal**, meaning the one installed on this server. It enables that dependency and passes StartEquity the service's bridge address, followed if it changes (`startos/signing.ts`). An admin then connects the service on StartEquity's **Agreements** page with an API key made there; StartEquity keeps the key in its database. The links holders sign at come from the service's own primary URL, so holders must be able to reach that.
+None, **Documenso** or **DocuSeal**, meaning the one installed on this server. It enables that dependency and passes StartEquity the service's bridge address (`startos/signing.ts`). An admin enters the signing service's API key on StartEquity's **Agreements** page. StartEquity stores the key in its database rather than the package's settings.
 
-- **What it changes:** `signing` in `store.json`. The daemon restarts with the new `SIGNING_*` environment. A connection made to the previous choice stops working, and its open agreements can't be followed, until that choice is restored; disconnect it in StartEquity first.
+The saved connection follows bridge address changes, but reuses its API key and the provider's template and document IDs. A reinstall can resume an existing connection only if it keeps the signing service's data. StartEquity does not rewrite existing signing links when the signing service's Primary URL changes.
+
+- **What it changes:** `signing` in `store.json`. The daemon restarts with the new `SIGNING_*` environment. A connection to the previous local choice stops working until that choice is restored.
 - **Availability:** any status.
 - **Repeat safety:** each run replaces the choice; the form opens with the current one.
 - **Outputs:** the next step, on the Agreements page.

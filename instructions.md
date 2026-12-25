@@ -42,7 +42,7 @@ To have holders sign agreements:
 4. In StartEquity, open **Agreements** and connect the service with the key. The page explains how to make a template and checks yours.
 5. Choose an agreement when you draft a security, or set a plan's default from its menu under **Plans**. After you issue, the security's page has the signing links to pass on. Once everyone has signed, StartEquity records the acceptance and attaches the signed PDF.
 
-To change services, first open **Agreements** in StartEquity and disconnect the current one.
+Keep your signing service's data if you reinstall it. Before switching signing services or deleting the current service's data, let its open agreements finish or stop them in StartEquity. Then disconnect the service on StartEquity's **Agreements** page. Keep the address in existing signing links reachable until those agreements finish.
 
 With **Pocket ID on this server**:
 

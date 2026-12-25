@@ -24,7 +24,7 @@ export const signingServices = {
   },
 }
 
-/** Points StartEquity at the chosen service, once it is installed. */
+/** A connected signing service must keep its data across address changes. */
 export async function signingEnv(
   effects: T.Effects,
 ): Promise<Record<string, string>> {
