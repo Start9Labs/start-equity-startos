@@ -17,8 +17,8 @@ export const seedFiles = sdk.setupOnInit(async (effects, kind) => {
       documenso: store?.signingKeys.documenso || newKey(),
       docuseal: store?.signingKeys.docuseal || newKey(),
     },
-    // A keep-data reinstall starts without the previous installation's tasks.
-    ...(kind === 'install' && {
+    // Install and restore can retain request markers without their tasks.
+    ...((kind === 'install' || kind === 'restore') && {
       pocketIdRequested: '',
       signingRequested: null,
     }),

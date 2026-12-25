@@ -4,6 +4,9 @@ import { sdk } from '../sdk'
 import { signingServices } from '../signing'
 
 const { InputSpec, Value, Variants } = sdk
+const signingAddressFormat = i18n(
+  'Enter an http:// or https:// address without credentials, a query, or a fragment',
+)
 
 export const inputSpec = InputSpec.of({
   signing: Value.union({
@@ -15,11 +18,15 @@ export const inputSpec = InputSpec.of({
     variants: Variants.of({
       none: { name: i18n('Not used'), spec: InputSpec.of({}) },
       documenso: {
-        name: i18n('${service} on this server', { service: 'Documenso' }),
+        name: i18n('${service} on this server', {
+          service: signingServices.documenso.title,
+        }),
         spec: InputSpec.of({}),
       },
       docuseal: {
-        name: i18n('${service} on this server', { service: 'DocuSeal' }),
+        name: i18n('${service} on this server', {
+          service: signingServices.docuseal.title,
+        }),
         spec: InputSpec.of({}),
       },
       elsewhere: {
@@ -45,9 +52,7 @@ export const inputSpec = InputSpec.of({
             patterns: [
               {
                 regex: 'https?://[^\\s?#@]+',
-                description: i18n(
-                  'Enter an http:// or https:// address without credentials, a query, or a fragment',
-                ),
+                description: signingAddressFormat,
               },
             ],
           }),
@@ -97,6 +102,12 @@ export const manageSigning = sdk.Action.withInput(
   },
 
   async ({ effects, input: { signing } }) => {
+    if (
+      signing.selection === 'elsewhere' &&
+      !URL.canParse(signing.value.address)
+    ) {
+      throw new Error(signingAddressFormat)
+    }
     if (signing.selection === 'none' || signing.selection === 'elsewhere') {
       await storeJson.merge(effects, {
         signing: null,

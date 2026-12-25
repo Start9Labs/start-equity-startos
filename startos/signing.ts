@@ -19,11 +19,15 @@ export const signingServices = {
     title: 'Documenso',
     hostId: documensoHostId,
     internalPort: documensoPort,
+    connectApp: documenso.connectApp,
+    connectAppTask: documenso.connectAppTask,
   },
   docuseal: {
     title: 'DocuSeal',
     hostId: docusealHostId,
     internalPort: docusealPort,
+    connectApp: docuseal.connectApp,
+    connectAppTask: docuseal.connectAppTask,
   },
 }
 
@@ -65,10 +69,8 @@ export async function signingEnv(
   }
 }
 
-const replayIds = {
-  documenso: `documenso:${documenso.connectApp.id}`,
-  docuseal: `docuseal:${docuseal.connectApp.id}`,
-}
+const replayId = (packageId: string, actionId: string) =>
+  `${packageId}:${actionId}`
 
 /** Asks the chosen service on this server to accept StartEquity's key. */
 export const syncSigning = sdk.setupOnInit(async (effects) => {
@@ -81,40 +83,20 @@ export const syncSigning = sdk.setupOnInit(async (effects) => {
     .const(effects)
   if (!store) return
   const { signing, signingKeys, signingRequested } = store
-  if (signing !== 'documenso')
-    await sdk.action.clearTask(effects, replayIds.documenso)
-  if (signing !== 'docuseal')
-    await sdk.action.clearTask(effects, replayIds.docuseal)
+  await sdk.action.clearTask(
+    effects,
+    ...Object.entries(signingServices)
+      .filter(([id]) => id !== signing)
+      .map(([id, { connectApp }]) => replayId(id, connectApp.id)),
+  )
   if (signing === signingRequested) return
   if (signing) {
-    const key = signingKeys[signing]
-    const reason = i18n(
-      'Let StartEquity send agreements to sign and collect them.',
-    )
-    if (signing === 'documenso')
-      await sdk.action.createTask(
-        effects,
-        signing,
-        documenso.connectApp,
-        'important',
-        {
-          ...documenso.connectAppTask(sdk.manifest.id, key),
-          replayId: replayIds.documenso,
-          reason,
-        },
-      )
-    else
-      await sdk.action.createTask(
-        effects,
-        signing,
-        docuseal.connectApp,
-        'important',
-        {
-          ...docuseal.connectAppTask(sdk.manifest.id, key),
-          replayId: replayIds.docuseal,
-          reason,
-        },
-      )
+    const { connectApp, connectAppTask } = signingServices[signing]
+    await sdk.action.createTask(effects, signing, connectApp, 'important', {
+      ...connectAppTask(sdk.manifest.id, signingKeys[signing]),
+      replayId: replayId(signing, connectApp.id),
+      reason: i18n('Let StartEquity send agreements to sign and collect them.'),
+    })
   }
   await storeJson.merge(
     effects,

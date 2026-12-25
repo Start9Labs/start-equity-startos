@@ -158,7 +158,7 @@ Registration creates StartEquity's own groups if missing, but `admins` must exis
 
 **Not used**, **Documenso** or **DocuSeal on this server**, or **On another server**. StartEquity connects the choice itself; there is nothing to connect on its **Agreements** page.
 
-- **On this server:** enables that dependency. Init (`startos/signing.ts`) raises its **Connect an App** task with the key StartEquity generated for it, and `main` passes StartEquity the service's bridge address and that key. Until the task runs, the service refuses the key, and the Agreements page says so. While the service isn't installed, only `SIGNING_SERVICE` is passed, which changes nothing in StartEquity.
+- **On this server:** enables that dependency. Init (`startos/signing.ts`) raises its **Connect an App** task with only a digest of the key StartEquity generated for it. `main` passes StartEquity the service's bridge address and the key itself. Until the task runs, the service refuses the key, and the Agreements page says so. While the service isn't installed, only `SIGNING_SERVICE` is passed, which changes nothing in StartEquity.
 - **On another server:** the form takes the service, its web address and an API key made there. StartEquity must reach that address and, over HTTPS, trust its certificate with Node's public roots.
 - **What it changes:** `signing` or `signingElsewhere` in `store.json`, clearing the other. The daemon restarts with the new `SIGNING_*` environment, `SIGNING_SERVICE=none` for **Not used**. StartEquity finishes the agreements open at the previous service before it switches; an admin can give those up on the Agreements page.
 - **Availability:** any status.
@@ -169,13 +169,13 @@ The links holders sign at come from the signing service's own primary URL, and l
 
 ## Tasks
 
-One task of its own, raised once, at install, one on Pocket ID, and one on the signing service.
+StartEquity raises one task of its own at install. A restore or keep-data reinstall re-raises the tasks for any configured services on this server.
 
-| Task                                      | Severity    | Raised when                                                                                                                                                                                              | Cleared when                                                                       |
-| ----------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Set Admin Password                        | `critical`  | Install                                                                                                                                                                                                  | The action runs                                                                    |
-| Register an App (on Pocket ID)            | `important` | Single sign-on uses the Pocket ID on this server and the request (secret, addresses or groups) differs from the last raised, the action is saved again, or StartEquity is reinstalled with its data kept | It runs for client `startos-start-equity`, or single sign-on leaves that Pocket ID |
-| Connect an App (on Documenso or DocuSeal) | `important` | **Configure Agreement Signing** is saved with that service on this server, or StartEquity is reinstalled with its data kept                                                                              | It runs, or another choice is saved                                                |
+| Task                                      | Severity    | Raised when                                                                                                                                               | Cleared when                                                                       |
+| ----------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Set Admin Password                        | `critical`  | Install                                                                                                                                                   | The action runs                                                                    |
+| Register an App (on Pocket ID)            | `important` | Single sign-on uses the Pocket ID on this server and the request (secret, addresses or groups) differs from the last raised, or the action is saved again | It runs for client `startos-start-equity`, or single sign-on leaves that Pocket ID |
+| Connect an App (on Documenso or DocuSeal) | `important` | **Configure Agreement Signing** is saved with that service on this server                                                                                 | It runs, or another choice is saved                                                |
 
 Once set, the password can only be replaced, never removed, so nothing re-raises the task: an update keeps the database, and a restore brings back the password with it.
 
@@ -193,14 +193,14 @@ The health endpoint answers once the server has opened its database and is liste
 
 The `main` volume is copied wholesale — `sdk.Backups.ofVolumes('main')`. StartOS stops the service while it backs up, so the SQLite database is copied at rest, with every saved version of the cap table, every user, and every attached document.
 
-The admin password's hash comes back with the database, so the password from before the backup still works. If the restored service has a different primary origin, update the provider's registered URLs; with Pocket ID on this server, run the new **Register an App** task. A restore brings back the last request's fingerprint but not a task still pending then: save **Configure Single Sign-On** again to raise it.
+The admin password's hash comes back with the database, so the password from before the backup still works. Generated keys come back with the package settings. If the restored service has a different primary origin, update the provider's registered URLs.
 
 ## Limitations and Differences
 
 1. **Only the `admin` account is provisioned by the package.** Invite other password accounts from StartEquity.
 2. **There is no way to set a chosen admin password in the action.** It generates one; it takes no input.
 3. **Uninstalling StartEquity removes its client from the Pocket ID on this server only if Pocket ID is running and single sign-on still uses it.** Otherwise the client stays, and a fresh install's registration is refused until it is deleted there. The groups and their members always stay.
-4. **Leaving a signing service doesn't take StartEquity's key back.** After choosing another service or uninstalling StartEquity, run **Disconnect an App** on DocuSeal, or delete the `startos-app:start-equity` token under the team's **API Tokens** in Documenso.
+4. **Leaving a signing service doesn't take StartEquity's key back.** Wait for StartEquity to finish open agreements and switch, or uninstall StartEquity. Then run **Disconnect an App** on DocuSeal, or delete the `startos-app:start-equity` token under the team's **API Tokens** in Documenso.
 
 ---
 
