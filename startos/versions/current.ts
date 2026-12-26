@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.1.27:0',
+  version: '0.1.28:0',
   releaseNotes: {
     en_US:
-      'StartEquity 0.1.27: the sidebar groups its pages. Agreements is now Templates, and Documents is now Files, both under Documents. Reports and the download button in the header are replaced by Export on the cap table page. Templates links to free forms from Y Combinator and Clerky.',
+      'StartEquity 0.1.28: set when vesting starts on a stock or equity award draft, on or before its issue date. Agreements can show it: name a template’s text field “Vesting start date”.',
     es_ES:
-      'StartEquity 0.1.27: la barra lateral agrupa sus páginas. Agreements ahora se llama Templates, y Documents ahora se llama Files; ambas están en Documents. Export, en la página de la tabla de capitalización, sustituye a Reports y al botón de descarga del encabezado. Templates enlaza a formularios gratuitos de Y Combinator y Clerky.',
+      'StartEquity 0.1.28: indica cuándo empieza el devengo en un borrador de acciones o de compensación en capital, en su fecha de emisión o antes. Los acuerdos pueden mostrarlo: llama «Vesting start date» a un campo de texto de la plantilla.',
     de_DE:
-      'StartEquity 0.1.27: Die Seitenleiste fasst ihre Seiten in Gruppen zusammen. „Agreements“ heißt jetzt „Templates“ und „Documents“ heißt jetzt „Files“, beide unter „Documents“. „Export“ auf der Seite der Cap Table ersetzt „Reports“ und die Download-Schaltfläche in der Kopfzeile. „Templates“ verlinkt kostenlose Vorlagen von Y Combinator und Clerky.',
+      'StartEquity 0.1.28: Lege bei einem Entwurf für Aktien oder eine Beteiligungsvergütung fest, wann das Vesting beginnt, spätestens am Ausgabedatum. Vereinbarungen können das Datum anzeigen: Nenne ein Textfeld der Vorlage „Vesting start date“.',
     pl_PL:
-      'StartEquity 0.1.27: strony na pasku bocznym są podzielone na grupy. Agreements to teraz Templates, a Documents to teraz Files; obie są w grupie Documents. Export na stronie tabeli kapitalizacji zastępuje Reports i przycisk pobierania w nagłówku. Templates zawiera linki do bezpłatnych formularzy Y Combinator i Clerky.',
+      'StartEquity 0.1.28: w wersji roboczej akcji lub nagrody kapitałowej można ustawić początek nabywania uprawnień, nie późniejszy niż data emisji. Umowy mogą go pokazywać: nazwij pole tekstowe szablonu „Vesting start date”.',
     fr_FR:
-      'StartEquity 0.1.27 : la barre latérale regroupe ses pages. Agreements s’appelle désormais Templates et Documents s’appelle désormais Files, toutes deux sous Documents. Export, sur la page de la table de capitalisation, remplace Reports et le bouton de téléchargement de l’en-tête. Templates propose des liens vers des formulaires gratuits de Y Combinator et Clerky.',
+      'StartEquity 0.1.28 : indiquez quand commence l’acquisition des droits sur un brouillon d’actions ou d’attribution en capital, au plus tard à sa date d’émission. Les accords peuvent l’afficher : nommez un champ de texte du modèle « Vesting start date ».',
   },
   migrations: {
     up: async () => {},
