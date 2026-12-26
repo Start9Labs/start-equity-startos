@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.1.26:0',
+  version: '0.1.27:0',
   releaseNotes: {
     en_US:
-      'StartEquity 0.1.26: put templates in a folder named “StartEquity” in DocuSeal or Documenso, and only those are offered. For a signing service managed by the server, the Agreements page replaces Start over with Give up open agreements, shown only when an open agreement has failed.',
+      'StartEquity 0.1.27: the sidebar groups its pages. Agreements is now Templates, and Documents is now Files, both under Documents. Reports and the download button in the header are replaced by Export on the cap table page. Templates links to free forms from Y Combinator and Clerky.',
     es_ES:
-      'StartEquity 0.1.26: pon plantillas en una carpeta llamada «StartEquity» en DocuSeal o Documenso y solo se ofrecerán esas. Para un servicio de firma gestionado por el servidor, la página Agreements sustituye Start over por Give up open agreements, que solo aparece si ha fallado un acuerdo abierto.',
+      'StartEquity 0.1.27: la barra lateral agrupa sus páginas. Agreements ahora se llama Templates, y Documents ahora se llama Files; ambas están en Documents. Export, en la página de la tabla de capitalización, sustituye a Reports y al botón de descarga del encabezado. Templates enlaza a formularios gratuitos de Y Combinator y Clerky.',
     de_DE:
-      'StartEquity 0.1.26: Lege Vorlagen in DocuSeal oder Documenso in einen Ordner namens „StartEquity“, dann werden nur diese angeboten. Bei einem vom Server verwalteten Signaturdienst ersetzt die Seite „Agreements“ die Aktion „Start over“ durch „Give up open agreements“. Sie erscheint nur, wenn bei einer offenen Vereinbarung ein Fehler aufgetreten ist.',
+      'StartEquity 0.1.27: Die Seitenleiste fasst ihre Seiten in Gruppen zusammen. „Agreements“ heißt jetzt „Templates“ und „Documents“ heißt jetzt „Files“, beide unter „Documents“. „Export“ auf der Seite der Cap Table ersetzt „Reports“ und die Download-Schaltfläche in der Kopfzeile. „Templates“ verlinkt kostenlose Vorlagen von Y Combinator und Clerky.',
     pl_PL:
-      'StartEquity 0.1.26: umieść szablony w folderze o nazwie „StartEquity” w DocuSeal lub Documenso, a tylko one będą proponowane. W przypadku usługi podpisywania zarządzanej przez serwer na stronie Agreements opcję Start over zastępuje Give up open agreements. Pojawia się ona tylko wtedy, gdy wystąpił błąd dotyczący otwartej umowy.',
+      'StartEquity 0.1.27: strony na pasku bocznym są podzielone na grupy. Agreements to teraz Templates, a Documents to teraz Files; obie są w grupie Documents. Export na stronie tabeli kapitalizacji zastępuje Reports i przycisk pobierania w nagłówku. Templates zawiera linki do bezpłatnych formularzy Y Combinator i Clerky.',
     fr_FR:
-      'StartEquity 0.1.26 : placez des modèles dans un dossier nommé « StartEquity » dans DocuSeal ou Documenso, et seuls ceux-ci seront proposés. Pour un service de signature géré par le serveur, la page Agreements remplace Start over par Give up open agreements, qui ne s’affiche que si un accord ouvert a rencontré une erreur.',
+      'StartEquity 0.1.27 : la barre latérale regroupe ses pages. Agreements s’appelle désormais Templates et Documents s’appelle désormais Files, toutes deux sous Documents. Export, sur la page de la table de capitalisation, remplace Reports et le bouton de téléchargement de l’en-tête. Templates propose des liens vers des formulaires gratuits de Y Combinator et Clerky.',
   },
   migrations: {
     up: async () => {},
