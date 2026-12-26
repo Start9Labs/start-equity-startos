@@ -88,7 +88,7 @@ const dict = {
   'Configure Agreement Signing': 67,
   'Have holders sign agreements through Documenso or DocuSeal, on this server or another.': 68,
   'Connect ${service}': 69,
-  'Install ${service} if you haven’t, set it up, and run the Connect an App task on its page. Then open Agreements in StartEquity.': 70,
+  'Install ${service} if you haven’t, set it up, and run the Connect an App task on its page. Then open Templates in StartEquity.': 70,
 
   // dependencies.ts, signing
   'Where holders sign their agreements, when Configure Agreement Signing uses it.': 71,

@@ -156,11 +156,11 @@ Registration creates StartEquity's own groups if missing, but `admins` must exis
 
 ### Configure Agreement Signing
 
-**Not used**, **Documenso** or **DocuSeal on this server**, or **On another server**. StartEquity connects the choice itself; there is nothing to connect on its **Agreements** page.
+**Not used**, **Documenso** or **DocuSeal on this server**, or **On another server**. StartEquity connects the choice itself; there is nothing to connect on its **Templates** page.
 
-- **On this server:** enables that dependency. Init (`startos/signing.ts`) raises its **Connect an App** task with only a digest of the key StartEquity generated for it. `main` passes StartEquity the service's bridge address and the key itself. Until the task runs, the service refuses the key, and the Agreements page says so. While the service isn't installed, only `SIGNING_SERVICE` is passed, which changes nothing in StartEquity.
+- **On this server:** enables that dependency. Init (`startos/signing.ts`) raises its **Connect an App** task with only a digest of the key StartEquity generated for it. `main` passes StartEquity the service's bridge address and the key itself. Until the task runs, the service refuses the key, and the Templates page says so. While the service isn't installed, only `SIGNING_SERVICE` is passed, which changes nothing in StartEquity.
 - **On another server:** the form takes the service, its web address and an API key made there. StartEquity must reach that address and, over HTTPS, trust its certificate with Node's public roots.
-- **What it changes:** `signing` or `signingElsewhere` in `store.json`, clearing the other. The daemon restarts with the new `SIGNING_*` environment, `SIGNING_SERVICE=none` for **Not used**. StartEquity finishes the agreements open at the previous service before it switches; an admin can give those up on the Agreements page.
+- **What it changes:** `signing` or `signingElsewhere` in `store.json`, clearing the other. The daemon restarts with the new `SIGNING_*` environment, `SIGNING_SERVICE=none` for **Not used**. StartEquity finishes the agreements open at the previous service before it switches; an admin can give those up on the Templates page.
 - **Availability:** any status.
 - **Repeat safety:** the form opens with the current choice. Saving a service on this server again keeps its key and raises **Connect an App** again. If the service lost its data, StartEquity refuses its new records for old agreements. After reconnecting, a failure on any open agreement exposes **Give up open agreements**, which stops tracking all open agreements and clears plan defaults.
 - **Outputs:** for a service on this server, the next step.

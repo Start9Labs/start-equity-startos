@@ -126,7 +126,7 @@ export const manageSigning = sdk.Action.withInput(
       version: '1' as const,
       title: i18n('Connect ${service}', { service: title }),
       message: i18n(
-        'Install ${service} if you haven’t, set it up, and run the Connect an App task on its page. Then open Agreements in StartEquity.',
+        'Install ${service} if you haven’t, set it up, and run the Connect an App task on its page. Then open Templates in StartEquity.',
         { service: title },
       ),
       result: null,
