@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.1.30:0',
+  version: '0.1.31:0',
   releaseNotes: {
     en_US:
-      'StartEquity 0.1.30: open a stakeholder’s page and choose View as holder to see StartEquity as they do. Holders are told of an amendment waiting for their signature.',
+      'StartEquity 0.1.31: pages open much faster on a slow connection, and every page and action shows when it is still working.',
     es_ES:
-      'StartEquity 0.1.30: abre la página de un titular y elige View as holder para ver StartEquity como la ve esa persona. Se avisa a los titulares cuando una modificación espera su firma.',
+      'StartEquity 0.1.31: las páginas se abren mucho más rápido con una conexión lenta, y cada página y acción muestra cuándo sigue en curso.',
     de_DE:
-      'StartEquity 0.1.30: Öffne die Seite eines Beteiligten und wähle View as holder, um StartEquity aus dessen Sicht zu sehen. Inhaber werden auf einen Nachtrag hingewiesen, der auf ihre Unterschrift wartet.',
+      'StartEquity 0.1.31: Seiten öffnen sich bei langsamer Verbindung deutlich schneller, und jede Seite und Aktion zeigt an, wenn sie noch läuft.',
     pl_PL:
-      'StartEquity 0.1.30: otwórz stronę posiadacza i wybierz View as holder, aby zobaczyć StartEquity tak, jak on. Posiadacze widzą, że aneks czeka na ich podpis.',
+      'StartEquity 0.1.31: strony otwierają się znacznie szybciej przy wolnym połączeniu, a każda strona i czynność pokazuje, że jeszcze trwa.',
     fr_FR:
-      'StartEquity 0.1.30 : ouvrez la page d’un détenteur et choisissez View as holder pour voir StartEquity comme lui. Les détenteurs sont avertis lorsqu’un avenant attend leur signature.',
+      'StartEquity 0.1.31 : les pages s’ouvrent bien plus vite avec une connexion lente, et chaque page et action indique quand elle est encore en cours.',
   },
   migrations: {
     up: async () => {},
