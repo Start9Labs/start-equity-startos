@@ -43,8 +43,8 @@ const serviceAddress = async (effects: T.Effects, packageId: ServiceId) => {
 }
 
 /**
- * Tells StartEquity which service to use, or that the chosen one isn't installed yet, and where the
- * others on this server are, since it finishes the agreements open at one before it leaves it.
+ * The selected service and `SIGNING_OTHERS`: local addresses by API key, null while unavailable.
+ * StartEquity rejects the selected key in `SIGNING_OTHERS`.
  */
 export async function signingEnv(
   effects: T.Effects,
@@ -58,30 +58,27 @@ export async function signingEnv(
     .const(effects)
   if (!store) return { SIGNING_SERVICE: 'none' }
   const { signing, signingElsewhere, signingKeys } = store
+  const primary =
+    signingElsewhere ??
+    (signing && {
+      service: signing,
+      address: await serviceAddress(effects, signing),
+      apiKey: signingKeys[signing],
+    })
   const others: Record<string, string | null> = {}
   for (const id of Object.keys(signingServices) as ServiceId[]) {
-    if (id !== signing && signingKeys[id])
-      others[signingKeys[id]] = await serviceAddress(effects, id)
+    const apiKey = signingKeys[id]
+    if (apiKey && apiKey !== primary?.apiKey)
+      others[apiKey] = await serviceAddress(effects, id)
   }
-  const env = { SIGNING_OTHERS: JSON.stringify(others) }
-  if (signingElsewhere) {
-    const { service, address, apiKey } = signingElsewhere
-    return {
-      ...env,
-      SIGNING_SERVICE: service,
-      SIGNING_ADDRESS: address,
-      SIGNING_API_KEY: apiKey,
-    }
-  }
-  if (!signing) return { ...env, SIGNING_SERVICE: 'none' }
-  const address = await serviceAddress(effects, signing)
   return {
-    ...env,
-    SIGNING_SERVICE: signing,
-    ...(address && {
-      SIGNING_ADDRESS: address,
-      SIGNING_API_KEY: signingKeys[signing],
-    }),
+    SIGNING_SERVICE: primary?.service ?? 'none',
+    ...(primary &&
+      primary.address !== null && {
+        SIGNING_ADDRESS: primary.address,
+        SIGNING_API_KEY: primary.apiKey,
+      }),
+    SIGNING_OTHERS: JSON.stringify(others),
   }
 }
 
