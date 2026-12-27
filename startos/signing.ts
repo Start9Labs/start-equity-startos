@@ -31,7 +31,21 @@ export const signingServices = {
   },
 }
 
-/** Tells StartEquity which service to use, or that the chosen one isn't installed yet. */
+type ServiceId = keyof typeof signingServices
+
+/** Where a service on this server answers, or null while it isn't installed. */
+const serviceAddress = async (effects: T.Effects, packageId: ServiceId) => {
+  const { hostId, internalPort } = signingServices[packageId]
+  const address = await sdk.host
+    .getBridgeAddress(effects, { packageId, hostId, internalPort, ssl: false })
+    .const()
+  return address ? `http://${address}` : null
+}
+
+/**
+ * Tells StartEquity which service to use, or that the chosen one isn't installed yet, and where the
+ * others on this server are, since it finishes the agreements open at one before it leaves it.
+ */
 export async function signingEnv(
   effects: T.Effects,
 ): Promise<Record<string, string>> {
@@ -42,29 +56,31 @@ export async function signingEnv(
       signingKeys,
     }))
     .const(effects)
-  if (store?.signingElsewhere) {
-    const { service, address, apiKey } = store.signingElsewhere
+  if (!store) return { SIGNING_SERVICE: 'none' }
+  const { signing, signingElsewhere, signingKeys } = store
+  const others: Record<string, string | null> = {}
+  for (const id of Object.keys(signingServices) as ServiceId[]) {
+    if (id !== signing && signingKeys[id])
+      others[signingKeys[id]] = await serviceAddress(effects, id)
+  }
+  const env = { SIGNING_OTHERS: JSON.stringify(others) }
+  if (signingElsewhere) {
+    const { service, address, apiKey } = signingElsewhere
     return {
+      ...env,
       SIGNING_SERVICE: service,
       SIGNING_ADDRESS: address,
       SIGNING_API_KEY: apiKey,
     }
   }
-  if (!store?.signing) return { SIGNING_SERVICE: 'none' }
-  const { hostId, internalPort } = signingServices[store.signing]
-  const address = await sdk.host
-    .getBridgeAddress(effects, {
-      packageId: store.signing,
-      hostId,
-      internalPort,
-      ssl: false,
-    })
-    .const()
+  if (!signing) return { ...env, SIGNING_SERVICE: 'none' }
+  const address = await serviceAddress(effects, signing)
   return {
-    SIGNING_SERVICE: store.signing,
+    ...env,
+    SIGNING_SERVICE: signing,
     ...(address && {
-      SIGNING_ADDRESS: `http://${address}`,
-      SIGNING_API_KEY: store.signingKeys[store.signing],
+      SIGNING_ADDRESS: address,
+      SIGNING_API_KEY: signingKeys[signing],
     }),
   }
 }
