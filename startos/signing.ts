@@ -31,7 +31,21 @@ export const signingServices = {
   },
 }
 
-/** Tells StartEquity which service to use, or that the chosen one isn't installed yet. */
+type ServiceId = keyof typeof signingServices
+
+/** Where a service on this server answers, or null while it isn't installed. */
+const serviceAddress = async (effects: T.Effects, packageId: ServiceId) => {
+  const { hostId, internalPort } = signingServices[packageId]
+  const address = await sdk.host
+    .getBridgeAddress(effects, { packageId, hostId, internalPort, ssl: false })
+    .const()
+  return address ? `http://${address}` : null
+}
+
+/**
+ * The selected service and `SIGNING_OTHERS`: local addresses by API key, null while unavailable.
+ * StartEquity rejects the selected key in `SIGNING_OTHERS`.
+ */
 export async function signingEnv(
   effects: T.Effects,
 ): Promise<Record<string, string>> {
@@ -42,30 +56,29 @@ export async function signingEnv(
       signingKeys,
     }))
     .const(effects)
-  if (store?.signingElsewhere) {
-    const { service, address, apiKey } = store.signingElsewhere
-    return {
-      SIGNING_SERVICE: service,
-      SIGNING_ADDRESS: address,
-      SIGNING_API_KEY: apiKey,
-    }
-  }
-  if (!store?.signing) return { SIGNING_SERVICE: 'none' }
-  const { hostId, internalPort } = signingServices[store.signing]
-  const address = await sdk.host
-    .getBridgeAddress(effects, {
-      packageId: store.signing,
-      hostId,
-      internalPort,
-      ssl: false,
+  if (!store) return { SIGNING_SERVICE: 'none' }
+  const { signing, signingElsewhere, signingKeys } = store
+  const primary =
+    signingElsewhere ??
+    (signing && {
+      service: signing,
+      address: await serviceAddress(effects, signing),
+      apiKey: signingKeys[signing],
     })
-    .const()
+  const others: Record<string, string | null> = {}
+  for (const id of Object.keys(signingServices) as ServiceId[]) {
+    const apiKey = signingKeys[id]
+    if (apiKey && apiKey !== primary?.apiKey)
+      others[apiKey] = await serviceAddress(effects, id)
+  }
   return {
-    SIGNING_SERVICE: store.signing,
-    ...(address && {
-      SIGNING_ADDRESS: `http://${address}`,
-      SIGNING_API_KEY: store.signingKeys[store.signing],
-    }),
+    SIGNING_SERVICE: primary?.service ?? 'none',
+    ...(primary &&
+      primary.address !== null && {
+        SIGNING_ADDRESS: primary.address,
+        SIGNING_API_KEY: primary.apiKey,
+      }),
+    SIGNING_OTHERS: JSON.stringify(others),
   }
 }
 
