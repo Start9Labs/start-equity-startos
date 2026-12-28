@@ -7,7 +7,7 @@ export const manifest = setupManifest({
   license: 'MIT',
   packageRepo: 'https://github.com/Start9Labs/start-equity-startos',
   upstreamRepo: 'https://github.com/Start9Labs/start-equity',
-  marketingUrl: 'https://start9.com/start-equity',
+  marketingUrl: 'https://github.com/Start9Labs/start-equity',
   donationUrl: null,
   description: { short, long },
   volumes: ['main'],
