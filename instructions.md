@@ -29,7 +29,7 @@ With email set up, choose **Sign in with email** on the sign-in page to get a li
 ### Actions
 
 - **Set Admin Password** — generates a new password for `admin` and shows it once. Running it again replaces the password, and signs out every browser signed in as `admin`.
-- **Configure SMTP** — lets StartEquity email sign-in links, invitations, password resets and requests to accept a security, using your server's SMTP settings or your own. Leave it disabled to send invitation links yourself.
+- **Configure SMTP** — lets StartEquity email sign-in links, invitations, password resets, requests to accept a security and board consents to sign, using your server's SMTP settings or your own. Leave it disabled to send invitation links yourself.
 - **Set Primary URL** — choose the HTTPS address people use for single sign-on, emailed sign-in links, password resets and requests to accept a security.
 - **Configure Single Sign-On** — let your team sign in through Pocket ID or another OpenID Connect provider. People who are not linked to the provider keep signing in by email or password. Set the Primary URL to a Web UI address your team can reach first.
 - **Configure Agreement Signing** — have holders sign agreements through Documenso or DocuSeal, on this server or another.
@@ -43,11 +43,13 @@ To have holders sign agreements:
 5. Choose an agreement when you draft a security, or set a plan's default from its menu under **Plans**. After you issue, the security's page has the signing links to pass on. Once everyone has signed, StartEquity records the acceptance and attaches the signed PDF.
 6. If you later change a signed security, the change takes effect at once and its page shows what no longer matches the signed agreement. To have the change signed, send an amendment from **Modify** or from the security's page. Make its template in the service with a text field named **Changes**, which StartEquity fills in with each old and new value.
 
+To have your board approve grants, make a consent template in the same service. Give it a signer for each director, each with their own email address and a required signature, and a full-page text field named **Grants**. Then select drafts under **Transactions → Drafts** and choose **Get board approval**. Once every director has signed, issue the drafts. You can also record an approval given elsewhere, with or without a signing service.
+
 If the service runs on another server, choose **On another server** in step 2 and enter its address and an API key made there: in Documenso, under **Team Settings → API Tokens**; in DocuSeal, under **Settings → API**. Then go on to step 4.
 
-You can change services at any time: StartEquity switches once the agreements open at the old one are signed or stopped. Until then, keep the old service installed and the signing links you've sent reachable. If the old service is gone for good, use **Disconnect** or **Give up open agreements**, whichever appears on the **Templates** page, to stop following its open agreements.
+You can change services at any time: StartEquity switches once the agreements open at the old one are signed or stopped. Until then, keep the old service installed and the signing links you've sent reachable. If the old service is gone for good, use **Disconnect** or **Give up open documents**, whichever appears on the **Templates** page, to stop following its open agreements.
 
-If you reinstalled the same service on this server without its data, save **Configure Agreement Signing** again and run the new **Connect an App** task. If StartEquity reports a failure on an open agreement from the old installation after reconnecting, choose **Give up open agreements** on the **Templates** page. This stops StartEquity from following all open agreements and clears plan defaults. Then choose templates from the new installation.
+If you reinstalled the same service on this server without its data, save **Configure Agreement Signing** again and run the new **Connect an App** task. If StartEquity reports a failure on an open agreement from the old installation after reconnecting, choose **Give up open documents** on the **Templates** page. This stops StartEquity from following all open agreements and board consents and clears plan defaults. Then choose templates from the new installation.
 
 With **Pocket ID on this server**:
 

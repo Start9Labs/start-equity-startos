@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.1.32:0',
+  version: '0.1.33:0',
   releaseNotes: {
     en_US:
-      'StartEquity 0.1.32: install StartEquity as an app from your browser. An open tab offers to reload when a new version is ready, and the button you click shows its progress.',
+      'StartEquity 0.1.33: get your board’s approval of draft grants, signed through Documenso or DocuSeal or recorded from elsewhere. Every signer of a Documenso agreement now sees its terms, and the app shows its version.',
     es_ES:
-      'StartEquity 0.1.32: instala StartEquity como aplicación desde el navegador. Una pestaña abierta ofrece recargarse cuando hay una versión nueva, y el botón que pulsas muestra su progreso.',
+      'StartEquity 0.1.33: obtén la aprobación de la junta directiva para los borradores, firmada en Documenso o DocuSeal o registrada si se dio fuera. Todos los firmantes de un acuerdo en Documenso ven ahora sus condiciones, y la aplicación muestra su versión.',
     de_DE:
-      'StartEquity 0.1.32: Installiere StartEquity über den Browser als App. Ein offener Tab bietet an, neu zu laden, sobald eine neue Version bereit ist, und die angeklickte Schaltfläche zeigt ihren Fortschritt.',
+      'StartEquity 0.1.33: Hole die Zustimmung des Boards zu Entwürfen ein, unterschrieben über Documenso oder DocuSeal oder anderswo erteilt und hier erfasst. Alle Unterzeichner einer Documenso-Vereinbarung sehen jetzt deren Bedingungen, und die App zeigt ihre Version.',
     pl_PL:
-      'StartEquity 0.1.32: zainstaluj StartEquity jako aplikację z przeglądarki. Otwarta karta proponuje ponowne wczytanie, gdy nowa wersja jest gotowa, a kliknięty przycisk pokazuje postęp.',
+      'StartEquity 0.1.33: uzyskaj zgodę zarządu na wersje robocze, podpisaną w Documenso lub DocuSeal albo zarejestrowaną, jeśli udzielono jej gdzie indziej. Każdy podpisujący umowę w Documenso widzi teraz jej warunki, a aplikacja pokazuje swoją wersję.',
     fr_FR:
-      'StartEquity 0.1.32 : installez StartEquity comme application depuis votre navigateur. Un onglet ouvert propose de recharger dès qu’une nouvelle version est prête, et le bouton cliqué affiche sa progression.',
+      'StartEquity 0.1.33 : obtenez l’approbation du conseil d’administration pour les brouillons, signée via Documenso ou DocuSeal ou enregistrée si elle a été donnée ailleurs. Tous les signataires d’un accord Documenso en voient désormais les conditions, et l’application affiche sa version.',
   },
   migrations: {
     up: async () => {},

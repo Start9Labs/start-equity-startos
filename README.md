@@ -79,8 +79,8 @@ StartOS warns when an enabled dependency is missing, incompatible, stopped, or u
 | Package     | Enabled when                     | Health check | Used for                                                                                              |
 | ----------- | -------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------- |
 | `pocket-id` | Single sign-on uses Pocket ID    | `primary`    | The team's sign-in. StartEquity raises Pocket ID's **Register an App** task and reads its primary URL |
-| `documenso` | Agreement signing uses Documenso | `documenso`  | Holders' agreements, over its API at its bridge address                                               |
-| `docuseal`  | Agreement signing uses DocuSeal  | `primary`    | Holders' agreements, over its API at its bridge address                                               |
+| `documenso` | Agreement signing uses Documenso | `documenso`  | Holders' agreements and board consents, over its API at its bridge address                            |
+| `docuseal`  | Agreement signing uses DocuSeal  | `primary`    | Holders' agreements and board consents, over its API at its bridge address                            |
 
 ## Network Access and Interfaces
 
@@ -162,7 +162,7 @@ Registration creates StartEquity's own groups if missing, but `admins` must exis
 - **On another server:** the form takes the service, its web address and an API key made there. StartEquity must reach that address and, over HTTPS, trust its certificate with Node's public roots.
 - **What it changes:** `signing` or `signingElsewhere` in `store.json`, clearing the other. The daemon restarts with the new `SIGNING_*` environment, `SIGNING_SERVICE=none` for **Not used**. StartEquity finishes the agreements open at the previous service before it switches. `SIGNING_OTHERS` gives the bridge address or `null` for each other local API key. A change in those addresses restarts the daemon. StartEquity pauses requests to a service with a `null` address; an admin can give up its open agreements on the Templates page.
 - **Availability:** any status.
-- **Repeat safety:** the form opens with the current choice. Saving a service on this server again keeps its key and raises **Connect an App** again. If the service lost its data, StartEquity refuses its new records for old agreements. After reconnecting, a failure on any open agreement exposes **Give up open agreements**, which stops tracking all open agreements and clears plan defaults.
+- **Repeat safety:** the form opens with the current choice. Saving a service on this server again keeps its key and raises **Connect an App** again. If the service lost its data, StartEquity refuses its new records for old agreements. After reconnecting, a failure on any open document exposes **Give up open documents**, which stops tracking all open agreements and board consents and clears plan defaults.
 - **Outputs:** for a service on this server, the next step.
 
 **What StartEquity can reach:** a DocuSeal key acts as an admin of the whole installation; a Documenso key reaches the team chosen in Connect an App. A nonempty folder named “StartEquity” in either service limits which templates StartEquity offers, not what its key can reach.
