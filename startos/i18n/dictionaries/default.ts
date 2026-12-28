@@ -80,7 +80,7 @@ const dict = {
   'On another server': 59,
   Service: 60,
   'Web Address': 61,
-  'Where you open the service in a browser. With HTTPS, it needs a certificate that browsers trust without any setup.': 62,
+  'Where you open the service in a browser. StartEquity sends its API key and your agreements to this address, so make sure the connection to it is private: HTTPS, or a network only you control, such as a VPN or tunnel. With HTTPS, the service needs a certificate that browsers trust without any setup.': 62,
   'Enter an http:// or https:// address without credentials, a query, or a fragment': 63,
   'API Key': 64,
   'In Documenso: Team Settings → API Tokens. In DocuSeal: Settings → API.': 65,
