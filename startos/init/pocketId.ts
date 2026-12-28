@@ -17,6 +17,8 @@ import { oidcPaths, pocketIdGroups, uiPort } from '../utils'
 export const pocketIdPackage = 'pocket-id'
 const replayId = `${pocketIdPackage}:${registerApp.id}`
 const logo = readFileSync(join(__dirname, '../../icon.svg'), 'utf8')
+const fingerprint = (request: object) =>
+  createHash('sha256').update(JSON.stringify(request)).digest('hex')
 
 export const syncPocketId = sdk.setupOnInit(async (effects) => {
   const store = await storeJson
@@ -75,26 +77,26 @@ export const syncPocketId = sdk.setupOnInit(async (effects) => {
     scimToken: null,
     groups: Object.values(pocketIdGroups.own),
     sharedGroups: [pocketIdGroups.sharedAdmins],
-    logo,
   } satisfies Parameters<typeof registerAppTask>[1]
-  const requested = createHash('sha256')
-    .update(JSON.stringify(request))
-    .digest('hex')
+  // Pocket ID keeps a logo it already has, so a new icon alone needs no task.
+  const requested = fingerprint(request)
   // Pocket ID reports no saved input to satisfy a recreated task.
   if (requested === store.pocketIdRequested) return
-  await sdk.action.createTask(
-    effects,
-    pocketIdPackage,
-    registerApp,
-    'important',
-    {
-      ...registerAppTask(sdk.manifest.id, request),
-      replayId,
-      reason: i18n(
-        'Register StartEquity with Pocket ID, so your team can sign in with the groups that give their roles.',
-      ),
-    },
-  )
+  // Fingerprints saved by earlier versions include the logo.
+  if (fingerprint({ ...request, logo }) !== store.pocketIdRequested)
+    await sdk.action.createTask(
+      effects,
+      pocketIdPackage,
+      registerApp,
+      'important',
+      {
+        ...registerAppTask(sdk.manifest.id, { ...request, logo }),
+        replayId,
+        reason: i18n(
+          'Register StartEquity with Pocket ID, so your team can sign in with the groups that give their roles.',
+        ),
+      },
+    )
   await storeJson.update(
     effects,
     (current) =>
