@@ -45,7 +45,7 @@ To have holders sign agreements:
 
 To have your board approve grants, make a consent template in the same service. Give it a signer for each director, each with their own email address and a required signature, and a full-page text field named **Grants**. Then select drafts under **Transactions → Drafts** and choose **Get board approval**. Once every director has signed, issue the drafts. You can also record an approval given elsewhere, with or without a signing service.
 
-If the service runs on another server, choose **On another server** in step 2 and enter its address and an API key made there: in Documenso, under **Team Settings → API Tokens**; in DocuSeal, under **Settings → API**. Then go on to step 4.
+If the service runs on another server, choose **On another server** in step 2 and enter its address and an API key made there: in Documenso, under **Team Settings → API Tokens**; in DocuSeal, under **Settings → API**. StartEquity sends that key and your agreements to the address you enter, so make sure the connection to it is private: use HTTPS, or a network only you control, such as a VPN or tunnel. Then go on to step 4.
 
 You can change services at any time: StartEquity switches once all open agreements and board consents at the old service are signed or stopped. Until then, keep the old service installed and the signing links you've sent reachable. If the old service is gone for good, use **Disconnect** or **Give up open documents**, whichever appears on the **Templates** page, to stop following its open documents.
 

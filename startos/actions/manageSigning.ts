@@ -44,7 +44,7 @@ export const inputSpec = InputSpec.of({
           address: Value.text({
             name: i18n('Web Address'),
             description: i18n(
-              'Where you open the service in a browser. With HTTPS, it needs a certificate that browsers trust without any setup.',
+              'Where you open the service in a browser. StartEquity sends its API key and your agreements to this address, so make sure the connection to it is private: HTTPS, or a network only you control, such as a VPN or tunnel. With HTTPS, the service needs a certificate that browsers trust without any setup.',
             ),
             required: true,
             default: null,
