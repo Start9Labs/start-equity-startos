@@ -47,9 +47,9 @@ To have your board approve grants, make a consent template in the same service. 
 
 If the service runs on another server, choose **On another server** in step 2 and enter its address and an API key made there: in Documenso, under **Team Settings → API Tokens**; in DocuSeal, under **Settings → API**. Then go on to step 4.
 
-You can change services at any time: StartEquity switches once the agreements open at the old one are signed or stopped. Until then, keep the old service installed and the signing links you've sent reachable. If the old service is gone for good, use **Disconnect** or **Give up open documents**, whichever appears on the **Templates** page, to stop following its open agreements.
+You can change services at any time: StartEquity switches once all open agreements and board consents at the old service are signed or stopped. Until then, keep the old service installed and the signing links you've sent reachable. If the old service is gone for good, use **Disconnect** or **Give up open documents**, whichever appears on the **Templates** page, to stop following its open documents.
 
-If you reinstalled the same service on this server without its data, save **Configure Agreement Signing** again and run the new **Connect an App** task. If StartEquity reports a failure on an open agreement from the old installation after reconnecting, choose **Give up open documents** on the **Templates** page. This stops StartEquity from following all open agreements and board consents and clears plan defaults. Then choose templates from the new installation.
+If you reinstalled the same service on this server without its data, save **Configure Agreement Signing** again and run the new **Connect an App** task. If StartEquity reports a failure on an open document from the old installation after reconnecting, choose **Give up open documents** on the **Templates** page. This stops StartEquity from following all open agreements and board consents and clears plan defaults. Then choose templates from the new installation.
 
 With **Pocket ID on this server**:
 
