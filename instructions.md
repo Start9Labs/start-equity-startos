@@ -55,7 +55,7 @@ With **Pocket ID on this server**:
 
 1. In Pocket ID, under **Groups**, create the company-wide group with the name **admins** and display name **Admins**, if you have none.
 2. Run **Configure Single Sign-On** and choose **Pocket ID on this server**. Then run the **Register an App** task on Pocket ID's page; everything in it is filled in.
-3. In Pocket ID, put people in groups: **Admins** or **StartEquity: Admin** for admins, **StartEquity: Viewer** for viewers. Only they can sign in through Pocket ID.
+3. In Pocket ID, put people in groups: **Admins** or **StartEquity: Admin** for admins, **StartEquity: Viewer** for viewers.
 4. Open StartEquity at the Primary URL to sign in. If that address changes, run the new **Register an App** task. If StartEquity's client is changed or deleted in Pocket ID, save **Pocket ID on this server** again to bring the task back.
 
 With **Another provider**:
@@ -64,7 +64,9 @@ With **Another provider**:
 2. Run **Configure Single Sign-On** with the provider's issuer URL and the registered client ID and secret. Name the groups that should sign in as admins or viewers. Leave a list empty to grant none of that role through groups.
 3. Open StartEquity at the Primary URL to sign in through the provider. If that address changes, update the URIs at the provider.
 
-With either, someone who already has a StartEquity account keeps it if they sign in through the provider with an email the provider has verified. If their email there is different or not verified, they first sign in to StartEquity as before and connect the provider from the account button in the header.
+With either provider, a holder whose account is linked to a stakeholder in the current cap table can sign in without a staff group. Signing in with a provider can link an existing account when the provider verifies the same email address.
+
+If the provider gives a different or unverified email, open StartEquity at the Primary URL and sign in with your existing account. Open your account from the header. If you don’t have a password, choose **Email me a link to set a password** first. Then enter your current StartEquity password and choose **Connect** for your provider.
 
 Before turning off SMTP, ask anyone who signs in only by email to set a password. If email stops working, an admin can give them a link to set one from **Users**.
 

@@ -137,7 +137,7 @@ Choose the Web UI origin that email recipients and single-sign-on users can reac
 
 Disabled, **Pocket ID on this server**, or **Another provider**. Both need the primary URL's origin.
 
-**Pocket ID on this server** generates the client secret and enables the `pocket-id` dependency. Init (`startos/init/pocketId.ts`) takes the issuer from Pocket ID's primary URL and raises its **Register an App** task (`important`) with client ID `startos-start-equity`, PKCE, the redirect URI at the primary URL, the back-channel logout URI at StartEquity's bridge address, StartEquity's icon as the client's logo, and the groups below. Running the task creates or updates the client. Only members of these groups may sign in through Pocket ID:
+**Pocket ID on this server** generates the client secret and enables the `pocket-id` dependency. Init (`startos/init/pocketId.ts`) takes the issuer from Pocket ID's primary URL and raises its **Register an App** task (`important`) with client ID `startos-start-equity`, PKCE, the redirect URI at the primary URL, the back-channel logout URI at StartEquity's bridge address, StartEquity's icon as the client's logo, and the groups below. Running the task creates or updates the client. These Pocket ID groups grant staff roles:
 
 | Pocket ID group        | Shown as              | Role   |
 | ---------------------- | --------------------- | ------ |
