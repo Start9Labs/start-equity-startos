@@ -7,13 +7,13 @@ export const manifest = setupManifest({
   license: 'MIT',
   packageRepo: 'https://github.com/Start9Labs/start-equity-startos',
   upstreamRepo: 'https://github.com/Start9Labs/start-equity',
-  marketingUrl: 'https://start9.com/start-equity',
+  marketingUrl: 'https://github.com/Start9Labs/start-equity',
   donationUrl: null,
   description: { short, long },
   volumes: ['main'],
   images: {
     'start-equity': {
-      source: { dockerTag: 'ghcr.io/start9labs/start-equity:0.1.33' },
+      source: { dockerTag: 'ghcr.io/start9labs/start-equity:1.0.0' },
       arch: ['x86_64', 'aarch64'],
     },
   },

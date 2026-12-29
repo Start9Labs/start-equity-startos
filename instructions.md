@@ -43,7 +43,7 @@ To have holders sign agreements:
 5. Choose an agreement when you draft a security, or set a plan's default from its menu under **Plans**. After you issue, the security's page has the signing links to pass on. Once everyone has signed, StartEquity records the acceptance and attaches the signed PDF.
 6. If you later change a signed security, the change takes effect at once and its page shows what no longer matches the signed agreement. To have the change signed, send an amendment from **Modify** or from the security's page. Make its template in the service with a text field named **Changes**, which StartEquity fills in with each old and new value.
 
-To have your board approve grants, make a consent template in the same service. Give it a signer for each director, each with their own email address and a required signature, and a full-page text field named **Grants**. Then select drafts under **Transactions → Drafts** and choose **Get board approval**. Once every director has signed, issue the drafts. You can also record an approval given elsewhere, with or without a signing service.
+To have your board, or a committee it appointed, approve grants, make a consent template in the same service. Give it a signer for everyone who must approve, each with a required signature, and a full-page text field named **Grants**. If more than one group approves grants, make a template for each. Then select drafts under **Transactions → Drafts** and choose **Get board approval**, where you pick the template and enter an email address for any signer who has none in it. Once everyone has signed, issue the drafts. You can also record an approval given elsewhere, with or without a signing service.
 
 If the service runs on another server, choose **On another server** in step 2 and enter its address and an API key made there: in Documenso, under **Team Settings → API Tokens**; in DocuSeal, under **Settings → API**. StartEquity sends that key and your agreements to the address you enter, so make sure the connection to it is private: use HTTPS, or a network only you control, such as a VPN or tunnel. Then go on to step 4.
 
@@ -55,7 +55,7 @@ With **Pocket ID on this server**:
 
 1. In Pocket ID, under **Groups**, create the company-wide group with the name **admins** and display name **Admins**, if you have none.
 2. Run **Configure Single Sign-On** and choose **Pocket ID on this server**. Then run the **Register an App** task on Pocket ID's page; everything in it is filled in.
-3. In Pocket ID, put people in groups: **Admins** or **StartEquity: Admin** for admins, **StartEquity: Viewer** for viewers. Only they can sign in through Pocket ID. Someone who already has a StartEquity account keeps it if they sign in here with the email that is verified for them in Pocket ID.
+3. In Pocket ID, put people in groups: **Admins** or **StartEquity: Admin** for admins, **StartEquity: Viewer** for viewers.
 4. Open StartEquity at the Primary URL to sign in. If that address changes, run the new **Register an App** task. If StartEquity's client is changed or deleted in Pocket ID, save **Pocket ID on this server** again to bring the task back.
 
 With **Another provider**:
@@ -63,6 +63,10 @@ With **Another provider**:
 1. In your provider, register that address plus `/_api/auth/sso/callback` as the redirect URI and plus `/_api/auth/sso/backchannel` as the back-channel logout URI.
 2. Run **Configure Single Sign-On** with the provider's issuer URL and the registered client ID and secret. Name the groups that should sign in as admins or viewers. Leave a list empty to grant none of that role through groups.
 3. Open StartEquity at the Primary URL to sign in through the provider. If that address changes, update the URIs at the provider.
+
+With either provider, a holder whose account is linked to a stakeholder in the current cap table can sign in without a staff group. Signing in with a provider can link an existing account when the provider verifies the same email address.
+
+If the provider gives a different or unverified email, open StartEquity at the Primary URL and sign in with your existing account. Open your account from the header. If you don’t have a password, choose **Email me a link to set a password** first. Then enter your current StartEquity password and choose **Connect** for your provider.
 
 Before turning off SMTP, ask anyone who signs in only by email to set a password. If email stops working, an admin can give them a link to set one from **Users**.
 
