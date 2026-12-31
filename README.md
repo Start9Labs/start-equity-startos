@@ -46,7 +46,7 @@ One upstream image, unmodified, running its own entrypoint and command.
 | Subcontainer         | Purpose                                                       |
 | -------------------- | ------------------------------------------------------------- |
 | `start-equity-sub`   | The `chown` oneshot, then the `primary` daemon — attach here  |
-| `set-admin-password` | Temporary, created by the action of the same name for its run |
+| `set-admin-password` | Temporary, created when the action of the same name opens its form or runs |
 
 The image is a Node server (`node build/index.js`, working directory `/app/server`) that serves both the API under `/_api` and the web app, as the image's `node` user. It takes its settings from the image's own environment: `PORT` defaults to 3000 and `DATA_DIR` is `/data`. The package sets the `SMTP_*` variables (host, port, security, username, password, from) from [Configure SMTP](#configure-smtp), and none when SMTP is disabled; `PUBLIC_ORIGIN` from [Set Primary URL](#set-primary-url); and the `OIDC_*` variables from [Configure Single Sign-On](#configure-single-sign-on), and none when it is disabled; and the `SIGNING_*` variables from [Configure Agreement Signing](#configure-agreement-signing). The daemon restarts when those environment values change. With single sign-on enabled, `NODE_EXTRA_CA_CERTS` points to the StartOS root CA written to `/app/startos-root-ca.crt` in the subcontainer; Node also keeps its public roots.
 
@@ -100,7 +100,7 @@ Install creates nothing in the database. Init raises a `critical` task for [Set 
 
 Everyone else is invited from the app's **Users** page or a stakeholder's page. With SMTP configured and an origin available, they sign in with emailed links and need no password, and can set one. Single sign-on can also create admin and viewer accounts. Admins and viewers see the whole cap table, and a holder, tied to one stakeholder, sees only their own securities and accepts them. The admin always gets the invitation link to pass on; with SMTP configured, StartEquity also emails it.
 
-A fresh database has no cap table: an admin sees "No cap table yet", with an **Import OCF** page that reads a zipped OCF package.
+A fresh database has no cap table: an admin sees "No cap table yet", with **Create a company**, which starts an empty one, and an **Import OCF** page that reads a zipped OCF package. An OCF package lists documents but does not carry their files; **Import a folder** on the Files page restores them.
 
 ## Actions
 
@@ -108,13 +108,12 @@ Five actions: the admin password, which is both the setup step and the rotation 
 
 ### Set Admin Password
 
-Generates a 32-character random password and applies it to the `admin` account through upstream's own CLI (`node build/admin.js admin admin`, password on stdin), run as the `node` user in a temporary subcontainer with the volume mounted.
+Generates a 32-character random password and applies it to the chosen admin through upstream's own CLI (`node build/admin.js --reset=<id>`, password on stdin), run as the `node` user in a temporary subcontainer with the volume mounted. The form lists the active admins by sign-in name (`node build/admin.js --list=admins`), starting on `admin` if it is one of them; with none, it offers `admin` alone and creates it (`--create=admin`), or restores it if the account exists but lost the role, as when a provider's groups demoted the only admin. The CLI refuses an account that is no longer an active admin, or a first admin once there is one, so a form left open can't create or promote anyone: open it again.
 
-- **What it changes:** the `admin` user in the database — created with the `admin` role if absent, its password hash replaced if present. Upstream's CLI deletes every session that user holds, so every browser signed in as `admin` is signed out.
-- **Confirmation:** StartOS asks for confirmation before every run, including the first.
+- **What it changes:** `admin` is created, or made an admin again, if there is no active admin. For an existing admin, the CLI replaces the password hash, removes the single sign-on link, and deletes invitations and sessions for that account. StartEquity can link it again on a later sign-in if the provider still grants access and verifies the same email.
 - **Availability:** any status. It writes the database directly, which SQLite allows beside the running server.
-- **Repeat safety:** each run generates a new password and invalidates the previous one.
-- **Outputs:** the username (`admin`) and the new password, shown once. Nothing displays it again.
+- **Repeat safety:** each run generates a new password and invalidates that account's previous one.
+- **Outputs:** the account's sign-in name and the new password, shown once. Nothing displays it again.
 
 ### Configure SMTP
 
@@ -200,7 +199,7 @@ The admin password's hash comes back with the database, so the password from bef
 ## Limitations and Differences
 
 1. **Only the `admin` account is provisioned by the package.** Invite other password accounts from StartEquity.
-2. **There is no way to set a chosen admin password in the action.** It generates one; it takes no input.
+2. **There is no way to set a chosen admin password in the action.** It generates one; the form only chooses the account.
 3. **Uninstalling StartEquity removes its client from the Pocket ID on this server only if Pocket ID is running and single sign-on still uses it.** Otherwise the client stays, and a fresh install's registration is refused until it is deleted there. The groups and their members always stay.
 4. **Leaving a signing service doesn't take StartEquity's key back.** Wait for StartEquity to finish open agreements and switch, or uninstall StartEquity. Then run **Disconnect an App** on DocuSeal, or delete the `startos-app:start-equity` token under the team's **API Tokens** in Documenso.
 
