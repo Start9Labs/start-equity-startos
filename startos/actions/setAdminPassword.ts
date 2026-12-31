@@ -25,19 +25,28 @@ const adminCli = (
     },
   )
 
+// Selected while no active admin exists.
+const FIRST = 'first'
+
 export const inputSpec = InputSpec.of({
   admin: Value.dynamicSelect(async ({ effects }) => {
-    const listed: string[] = JSON.parse(
+    const admins: { id: number; username: string }[] = JSON.parse(
       await adminCli(effects, ['--list=admins']),
     )
-    const admins = listed.length ? listed : [adminUsername]
     return {
       name: i18n('Admin'),
       description: i18n(
         'The account that gets the new password, by the name it signs in with.',
       ),
-      values: Object.fromEntries(admins.map((name) => [name, name])),
-      default: admins.includes(adminUsername) ? adminUsername : admins[0],
+      values: admins.length
+        ? Object.fromEntries(
+            admins.map(({ id, username }) => [String(id), username]),
+          )
+        : { [FIRST]: adminUsername },
+      default: String(
+        (admins.find(({ username }) => username === adminUsername) ?? admins[0])
+          ?.id ?? FIRST,
+      ),
     }
   }),
 })
@@ -51,7 +60,7 @@ export const setAdminPassword = sdk.Action.withInput(
       'Generate a new random password for a StartEquity admin account.',
     ),
     warning: i18n(
-      'If the account already exists, its old password stops working, single sign-on is turned off for it, and every browser signed in to it is signed out.',
+      'For an existing account, this replaces its password, removes its single sign-on link, and ends its sessions. It does not revoke access at the identity provider.',
     ),
     allowedStatuses: 'any',
     group: null,
@@ -67,7 +76,13 @@ export const setAdminPassword = sdk.Action.withInput(
       charset: 'a-z,A-Z,0-9',
       len: 32,
     })
-    await adminCli(effects, [admin, 'admin'], `${password}\n`)
+    const username = (
+      await adminCli(
+        effects,
+        [admin === FIRST ? `--create=${adminUsername}` : `--reset=${admin}`],
+        `${password}\n`,
+      )
+    ).trim()
 
     return {
       version: '1',
@@ -80,7 +95,7 @@ export const setAdminPassword = sdk.Action.withInput(
             type: 'single',
             name: i18n('Username'),
             description: null,
-            value: admin,
+            value: username,
             masked: false,
             copyable: true,
             qr: false,

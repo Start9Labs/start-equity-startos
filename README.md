@@ -108,10 +108,9 @@ Five actions: the admin password, which is both the setup step and the rotation 
 
 ### Set Admin Password
 
-Generates a 32-character random password and applies it to the chosen admin through upstream's own CLI (`node build/admin.js <name> admin`, password on stdin), run as the `node` user in a temporary subcontainer with the volume mounted. The form lists the active admins by sign-in name (`node build/admin.js --list=admins`), starting on `admin` if it is one of them; with none, it offers `admin` alone.
+Generates a 32-character random password and applies it to the chosen admin through upstream's own CLI (`node build/admin.js --reset=<id>`, password on stdin), run as the `node` user in a temporary subcontainer with the volume mounted. The form lists the active admins by sign-in name (`node build/admin.js --list=admins`), starting on `admin` if it is one of them; with none, it offers `admin` alone and creates it (`--create=admin`), or restores it if the account exists but lost the role, as when a provider's groups demoted the only admin. The CLI refuses an account that is no longer an active admin, or a first admin once there is one, so a form left open can't create or promote anyone: open it again.
 
-- **What it changes:** the chosen user in the database — `admin` is created with the `admin` role if there is no admin; otherwise the password hash is replaced, single sign-on is turned off for the account and any open invitation ends. Upstream's CLI deletes every session that user holds, so every browser signed in to the account is signed out.
-- **Confirmation:** StartOS asks for confirmation before every run, including the first.
+- **What it changes:** `admin` is created, or made an admin again, if there is no active admin. For an existing admin, the CLI replaces the password hash, removes the single sign-on link, and deletes invitations and sessions for that account. StartEquity can link it again on a later sign-in if the provider still grants access and verifies the same email.
 - **Availability:** any status. It writes the database directly, which SQLite allows beside the running server.
 - **Repeat safety:** each run generates a new password and invalidates that account's previous one.
 - **Outputs:** the account's sign-in name and the new password, shown once. Nothing displays it again.

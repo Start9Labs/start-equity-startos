@@ -14,7 +14,7 @@ const dict = {
   // actions/setAdminPassword.ts
   'Set Admin Password': 6,
   'Generate a new random password for a StartEquity admin account.': 7,
-  'If the account already exists, its old password stops working, single sign-on is turned off for it, and every browser signed in to it is signed out.': 8,
+  'For an existing account, this replaces its password, removes its single sign-on link, and ends its sessions. It does not revoke access at the identity provider.': 8,
   'StartEquity Admin Credentials': 9,
   'Use these credentials to sign in to StartEquity.': 10,
   Username: 11,

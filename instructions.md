@@ -29,7 +29,7 @@ With email set up, choose **Sign in with email** on the sign-in page to get a li
 
 ### Actions
 
-- **Set Admin Password** — generates a new password for the admin you choose and shows it once. It replaces that account's password, turns off its single sign-on, and signs out every browser signed in to it.
+- **Set Admin Password** — generates a new password for the admin you choose and shows it once. It replaces that account's password, unlinks single sign-on, and signs it out of every browser. To prevent future sign-ins through the provider, revoke access there as well.
 - **Configure SMTP** — lets StartEquity email sign-in links, invitations, password resets, requests to accept a security and board consents to sign, using your server's SMTP settings or your own. Leave it disabled to send invitation links yourself.
 - **Set Primary URL** — choose the HTTPS address people use for single sign-on, emailed sign-in links, password resets and requests to accept a security.
 - **Configure Single Sign-On** — let your team sign in through Pocket ID or another OpenID Connect provider. People who are not linked to the provider keep signing in by email or password. Set the Primary URL to a Web UI address your team can reach first.
