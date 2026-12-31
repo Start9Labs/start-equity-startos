@@ -13,12 +13,14 @@ const dict = {
 
   // actions/setAdminPassword.ts
   'Set Admin Password': 6,
-  'Generate a new random password for the StartEquity admin account.': 7,
-  'If an admin password is already set, this replaces it: the old one stops working, and every admin session is signed out.': 8,
+  'Generate a new random password for a StartEquity admin account.': 7,
+  'If the account already exists, its old password stops working, single sign-on is turned off for it, and every browser signed in to it is signed out.': 8,
   'StartEquity Admin Credentials': 9,
   'Use these credentials to sign in to StartEquity.': 10,
   Username: 11,
   Password: 12,
+  Admin: 73,
+  'The account that gets the new password, by the name it signs in with.': 74,
 
   // init/taskSetAdminPassword.ts
   'Set the admin password before signing in to StartEquity': 13,
